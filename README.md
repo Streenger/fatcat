@@ -19,7 +19,7 @@
 
 ## Сборка из этого релиза
 В каталоге `build/` находятся готовые Release-файлы из ветки `feat/fatcatopds-webgui`:
-- `TinyOPDS.exe` + `TinyOPDS.exe.config` (GUI-версия FatCatOPDS 0.1.0)
+- `FCopds.exe` + `FCopds.exe.config` (GUI-версия FatCatOPDS 0.1.0)
 - `TinyOPDSCLI.exe` (CLI-версия)
 
 ## Благодарности и используемые проекты
