@@ -20,7 +20,7 @@
 ## Сборка из этого релиза
 В каталоге `build/` находятся готовые Release-файлы из ветки `feat/fatcatopds-webgui`:
 - `FCopds.exe` + `FCopds.exe.config` (GUI-версия FatCatOPDS 0.1.0)
-- `TinyOPDSCLI.exe` (CLI-версия)
+- `FCopdsCLI.exe` (CLI-версия)
 
 ## Благодарности и используемые проекты
 - **[TinyOPDS](https://github.com/sensboston/tinyopds)** — SeNSSoFT (`sensboston`), базовый OPDS/HTTP сервер и движок каталога (MIT).
