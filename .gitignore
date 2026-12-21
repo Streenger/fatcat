@@ -1,1 +1,8 @@
 *.zip
+build/books.sqlite*
+build/TinyOPDS.config
+build/normalized.index
+build/*.log
+build/uploads/
+build/certs/
+build/blacklist.txt
