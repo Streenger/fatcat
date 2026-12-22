@@ -1,4 +1,59 @@
-﻿Microsoft Public License (Ms-PL)
+﻿FatCatOPDS — Copyright (c) 2026 Rid Streenger (@Rid_Streenger, rid@streenger.net)
+Repository: https://github.com/Streenger/fatcat
+Source: https://github.com/Streenger/tinyopds
+
+================================================================================
+  THIRD-PARTY SOFTWARE, LIBRARIES AND LICENSES
+================================================================================
+
+This software is based on and/or embeds the following third-party components.
+Each component remains licensed under its respective license terms listed below.
+
+1. TinyOPDS (base OPDS/HTTP server and catalog engine)
+   Author: SeNSSoFT (sensboston), Copyright (c) 2013-2025
+   URL:    https://github.com/sensboston/tinyopds
+   License: MIT License
+
+2. Certes (Certes.dll — ACME v2 / Let's Encrypt client)
+   Author: fszlin & contributors
+   URL:    https://github.com/fszlin/certes
+   License: MIT License
+
+3. BouncyCastle.Crypto (BouncyCastle.Crypto.dll — TLS/ACME cryptography)
+   Author: Legion of the Bouncy Castle Inc.
+   URL:    https://github.com/bcgit/bc-csharp
+   License: MIT X11 License
+
+4. Newtonsoft.Json (Newtonsoft.Json.dll — JSON serialization)
+   Author: James Newton-King
+   URL:    https://github.com/JamesNK/Newtonsoft.Json
+   License: MIT License
+
+5. SharpCompress (SharpCompress.dll — archive reading/decompression)
+   Author: Adam Hathcock
+   URL:    https://github.com/adamhathcock/sharpcompress
+   License: MIT License
+
+6. System.Data.SQLite / SQLite.Interop.dll (x64, x86) & SQLite FTS5
+   Author: SQLite Development Team
+   URL:    https://system.data.sqlite.org / https://www.sqlite.org
+   License: Public Domain
+
+7. Caddy (OPTIONAL external reverse proxy — NOT bundled in this distribution)
+   Author: Matthew Holt / Caddy contributors
+   URL:    https://github.com/caddyserver/caddy
+   License: Apache License 2.0 (source code; official binaries may carry sponsor EULA)
+
+8. Microsoft .NET Framework 4.8 Runtime
+   Author: Microsoft Corporation
+   URL:    https://dotnet.microsoft.com
+   License: Microsoft Software License Terms (.NET Framework)
+
+================================================================================
+  EXISTING PROJECT LICENSE NOTICE (RETAINED)
+================================================================================
+
+Microsoft Public License (Ms-PL)
 
 This license governs use of the accompanying software. If you use the software, you accept this license. If you do not accept the license, do not use the software.
 
