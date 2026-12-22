@@ -1,5 +1,7 @@
 *.zip
 build/books.sqlite*
+build/users.sqlite*
+build/FCopds.cfg
 build/TinyOPDS.config
 build/normalized.index
 build/*.log
