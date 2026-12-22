@@ -1,0 +1,2269 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<languages>
+		<language id="en">English</language>
+		<language id="uk">Українська</language>
+		<language id="ru">Русский</language>
+		<language id="de">Deutsch</language>
+		<language id="es">Español</language>
+		<language id="fr">Français</language>
+		<language id="pl">Polski</language>
+	</languages>
+	<properties>
+		<property form="MainForm" ctrl="clearAuthorizedClients">
+			<text lang="en">Clear all authorized clients</text>
+			<text lang="ru">Очистить всех авторизованных клиентов</text>
+			<text lang="uk">Очистити всіх авторизованих клієнтів</text>
+			<text lang="de">Alle autorisierten Clients löschen</text>
+			<text lang="es">Borrar todos los clientes autorizados</text>
+			<text lang="fr">Effacer tous les clients autorisés</text>
+			<text lang="pl">Wyczyść wszystkich autoryzowanych klientów</text>
+		</property>
+		<property form="MainForm" ctrl="groupBox1">
+			<text lang="en">Cache images</text>
+			<text lang="ru">Кэширование изображений</text>
+			<text lang="uk">Кешування зображень</text>
+			<text lang="de">Bilder zwischenspeichern</text>
+			<text lang="es">Caché de imágenes</text>
+			<text lang="fr">Cache des images</text>
+			<text lang="pl">Buforowanie obrazów</text>
+		</property>
+		<property form="MainForm" ctrl="radioButton1">
+			<text lang="en">in memory</text>
+			<text lang="ru">в памяти</text>
+			<text lang="uk">в пам'яті</text>
+			<text lang="de">im Arbeitsspeicher</text>
+			<text lang="es">en memoria</text>
+			<text lang="fr">en mémoire</text>
+			<text lang="pl">w pamięci</text>
+		</property>
+		<property form="MainForm" ctrl="oneInstance">
+			<text lang="en">Only one instance</text>
+			<text lang="ru">Только один экземпляр</text>
+			<text lang="uk">Тільки один примірник</text>
+			<text lang="de">Nur eine Instanz</text>
+			<text lang="es">Solo una instancia</text>
+			<text lang="fr">Une seule instance</text>
+			<text lang="pl">Tylko jedna instancja</text>
+		</property>
+		<property form="MainForm" ctrl="radioButton2">
+			<text lang="en">on disk</text>
+			<text lang="ru">на диске</text>
+			<text lang="uk">на диску</text>
+			<text lang="de">auf Festplatte</text>
+			<text lang="es">en disco</text>
+			<text lang="fr">sur disque</text>
+			<text lang="pl">na dysku</text>
+		</property>
+		<property form="MainForm" ctrl="label40">
+			<text lang="en">Memory cache size:</text>
+			<text lang="ru">Размер кэша в памяти:</text>
+			<text lang="uk">Розмір кешу в пам'яті:</text>
+			<text lang="de">Größe des Arbeitsspeicher-Cache:</text>
+			<text lang="es">Tamaño de caché en memoria:</text>
+			<text lang="fr">Taille du cache mémoire:</text>
+			<text lang="pl">Rozmiar pamięci podręcznej:</text>
+		</property>
+		<property form="MainForm" ctrl="label15">
+			<text lang="en">Path to books folder:</text>
+			<text lang="ru">Путь к книжному каталогу:</text>
+			<text lang="uk">Шлях до каталогу книг:</text>
+			<text lang="de">Pfad zum Bücher-Ordner:</text>
+			<text lang="es">Ruta a la carpeta de libros:</text>
+			<text lang="fr">Chemin vers le dossier de livres:</text>
+			<text lang="pl">Ścieżka do folderu z książkami:</text>
+		</property>
+		<property form="MainForm" ctrl="useWatcher">
+			<text lang="en">Monitor changes</text>
+			<text lang="ru">Отслеживать изменения</text>
+			<text lang="uk">Відстежувати зміни</text>
+			<text lang="de">Änderungen überwachen</text>
+			<text lang="es">Monitorear cambios</text>
+			<text lang="fr">Surveiller</text>
+			<text lang="pl">Monitoruj zmiany</text>
+		</property>
+		<property form="MainForm" ctrl="label16">
+			<text lang="en">Duplicates:</text>
+			<text lang="ru">Дубликаты:</text>
+			<text lang="uk">Дублікати:</text>
+			<text lang="de">Duplikate:</text>
+			<text lang="es">Duplicados:</text>
+			<text lang="fr">Doublons:</text>
+			<text lang="pl">Duplikaty:</text>
+		</property>
+		<property form="MainForm" ctrl="status">
+			<text lang="en">STOPPED</text>
+			<text lang="ru">ОСТАНОВЛЕН</text>
+			<text lang="uk">ЗУПИНЕНО</text>
+			<text lang="de">GESTOPPT</text>
+			<text lang="es">DETENIDO</text>
+			<text lang="fr">ARRÊTÉ</text>
+			<text lang="pl">ZATRZYMANY</text>
+		</property>
+		<property form="MainForm" ctrl="label14">
+			<text lang="en">Status:</text>
+			<text lang="ru">Статус:</text>
+			<text lang="uk">Статус:</text>
+			<text lang="de">Status:</text>
+			<text lang="es">Estado:</text>
+			<text lang="fr">Statut:</text>
+			<text lang="pl">Status:</text>
+		</property>
+		<property form="MainForm" ctrl="rate">
+			<text lang="en">0 books/min</text>
+			<text lang="ru">0 книг/мин</text>
+			<text lang="uk">0 книг/хв</text>
+			<text lang="de">0 Bücher/Min</text>
+			<text lang="es">0 libros/min</text>
+			<text lang="fr">0 livres/min</text>
+			<text lang="pl">0 książek/min</text>
+		</property>
+		<property>
+			<text lang="en">{0} books/min</text>
+			<text lang="ru">{0} книг/мин</text>
+			<text lang="uk">{0} книг/хв</text>
+			<text lang="de">{0} Bücher/Min</text>
+			<text lang="es">{0} libros/min</text>
+			<text lang="fr">{0} livres/min</text>
+			<text lang="pl">{0} ks./min</text>
+		</property>
+		<property form="MainForm" ctrl="label12">
+			<text lang="en">Scan rate:</text>
+			<text lang="ru">Скорость обработки:</text>
+			<text lang="uk">Швидкість обробки:</text>
+			<text lang="de">Scanrate:</text>
+			<text lang="es">Velocidad de escaneo:</text>
+			<text lang="fr">Vitesse de balayage:</text>
+			<text lang="pl">Szybkość skan.:</text>
+		</property>
+		<property form="MainForm" ctrl="label10">
+			<text lang="en">Elapsed time:</text>
+			<text lang="ru">Прошло времени:</text>
+			<text lang="uk">Минуло часу:</text>
+			<text lang="de">Verstrichene Zeit:</text>
+			<text lang="es">Tiempo transcurrido:</text>
+			<text lang="fr">Temps écoulé:</text>
+			<text lang="pl">Upłynęło:</text>
+		</property>
+		<property form="MainForm" ctrl="label6">
+			<text lang="en">Start time:</text>
+			<text lang="ru">Стартовал в:</text>
+			<text lang="uk">Початок о:</text>
+			<text lang="de">Startzeit:</text>
+			<text lang="es">Hora de inicio:</text>
+			<text lang="fr">Heure de début:</text>
+			<text lang="pl">Rozpoczęto o:</text>
+		</property>
+		<property form="MainForm" ctrl="label2">
+			<text lang="en">Books in database:</text>
+			<text lang="ru">Всего книг в базе:</text>
+			<text lang="uk">Всього книг в базі:</text>
+			<text lang="de">Bücher in Datenbank:</text>
+			<text lang="es">Libros en base de datos:</text>
+			<text lang="fr">Livres en base de données:</text>
+			<text lang="pl">Książek w bazie danych:</text>
+		</property>
+		<property form="MainForm" ctrl="label1">
+			<text lang="en">Books found:</text>
+			<text lang="ru">Найдено книг:</text>
+			<text lang="uk">Знайдено книг:</text>
+			<text lang="de">Bücher gefunden:</text>
+			<text lang="es">Libros encontrados:</text>
+			<text lang="fr">Livres trouvés:</text>
+			<text lang="pl">Znaleziono książek:</text>
+		</property>
+		<property form="MainForm" ctrl="label5">
+			<text lang="en">Books processed:</text>
+			<text lang="ru">Обработано книг:</text>
+			<text lang="uk">Оброблено книг:</text>
+			<text lang="de">Bücher verarbeitet:</text>
+			<text lang="es">Libros procesados:</text>
+			<text lang="fr">Livres traités:</text>
+			<text lang="pl">Przetworzono książek:</text>
+		</property>
+		<property form="MainForm" ctrl="label9">
+			<text lang="en">Invalid books:</text>
+			<text lang="ru">Ошибочных книг:</text>
+			<text lang="uk">Помилкових книг:</text>
+			<text lang="de">Ungültige Bücher:</text>
+			<text lang="es">Libros inválidos:</text>
+			<text lang="fr">Livres invalides:</text>
+			<text lang="pl">Nieprawidłowe książki:</text>
+		</property>
+		<property form="MainForm" ctrl="label7">
+			<text lang="en">Skipped books:</text>
+			<text lang="ru">Пропущено книг:</text>
+			<text lang="uk">Пропущено книг:</text>
+			<text lang="de">Übersprungene Bücher:</text>
+			<text lang="es">Libros omitidos:</text>
+			<text lang="fr">Livres ignorés:</text>
+			<text lang="pl">Pominięto książek:</text>
+		</property>
+		<property form="MainForm" ctrl="scannerButton">
+			<text lang="en">Start scanning</text>
+			<text lang="ru">Начать сканирование</text>
+			<text lang="uk">Почати сканування</text>
+			<text lang="de">Scannen starten</text>
+			<text lang="es">Iniciar escaneo</text>
+			<text lang="fr">Commencer l'analyse</text>
+			<text lang="pl">Rozpocznij skanowanie</text>
+		</property>
+		<property form="MainForm" ctrl="label4">
+			<text lang="en">Server name:</text>
+			<text lang="ru">Название сервера:</text>
+			<text lang="uk">Назва сервера:</text>
+			<text lang="de">Servername:</text>
+			<text lang="es">Nombre del servidor:</text>
+			<text lang="fr">Nom du serveur:</text>
+			<text lang="pl">Nazwa serwera:</text>
+		</property>
+		<property form="MainForm" ctrl="label29">
+			<text lang="en">Network interface:</text>
+			<text lang="ru">Сетевой интерфейс:</text>
+			<text lang="uk">Мережевий інтерфейс:</text>
+			<text lang="de">Netzwerkschnittstelle:</text>
+			<text lang="es">Interfaz de red:</text>
+			<text lang="fr">Interface réseau:</text>
+			<text lang="pl">Interfejs sieciowy:</text>
+		</property>
+		<property form="MainForm" ctrl="label3">
+			<text lang="en">Port:</text>
+			<text lang="ru">Порт:</text>
+			<text lang="uk">Порт:</text>
+			<text lang="de">Port:</text>
+			<text lang="es">Puerto:</text>
+			<text lang="fr">Port:</text>
+			<text lang="pl">Port:</text>
+		</property>
+		<property form="MainForm" ctrl="serverButton">
+			<text lang="en">Start server</text>
+			<text lang="ru">Стартовать сервер</text>
+			<text lang="uk">Запустити сервер</text>
+			<text lang="de">Server starten</text>
+			<text lang="es">Iniciar servidor</text>
+			<text lang="fr">Démarrer le serveur</text>
+			<text lang="pl">Uruchom serwer</text>
+		</property>
+		<property>
+			<text lang="en">SCANNING</text>
+			<text lang="ru">СКАНИРУЮ</text>
+			<text lang="uk">СКАНУЮ</text>
+			<text lang="de">SCANNEN</text>
+			<text lang="es">ESCANEANDO</text>
+			<text lang="fr">ANALYSE</text>
+			<text lang="pl">SKANOWANIE</text>
+		</property>
+		<property>
+			<text lang="en">FINISHED</text>
+			<text lang="ru">ЗАКОНЧИЛ</text>
+			<text lang="uk">ЗАВЕРШЕНО</text>
+			<text lang="de">BEENDET</text>
+			<text lang="es">FINALIZADO</text>
+			<text lang="fr">TERMINÉ</text>
+			<text lang="pl">ZAKOŃCZONO</text>
+		</property>
+		<property>
+			<text lang="en">Cleaning database...</text>
+			<text lang="ru">Очистка базы данных...</text>
+			<text lang="uk">Очищення бази даних...</text>
+			<text lang="de">Datenbank wird geleert...</text>
+			<text lang="es">Vaciando la base de datos...</text>
+			<text lang="fr">Vidage de la base de données...</text>
+			<text lang="pl">Opróżnianie bazy danych...</text>
+		</property>
+		<property>
+			<text lang="en">Stop scanning</text>
+			<text lang="ru">Остановить сканирование</text>
+			<text lang="uk">Зупинити сканування</text>
+			<text lang="de">Scannen stoppen</text>
+			<text lang="es">Detener escaneo</text>
+			<text lang="fr">Arrêter l'analyse</text>
+			<text lang="pl">Zatrzymaj skanowanie</text>
+		</property>
+		<property>
+			<text lang="en">Stop server</text>
+			<text lang="ru">Остановить сервер</text>
+			<text lang="uk">Зупинити сервер</text>
+			<text lang="de">Server stoppen</text>
+			<text lang="es">Detener servidor</text>
+			<text lang="fr">Arrêter le serveur</text>
+			<text lang="pl">Zatrzymaj serwer</text>
+		</property>
+		<property form="MainForm" ctrl="label11">
+			<text lang="en">GUI and OPDS language:</text>
+			<text lang="ru">Язык программы и OPDS:</text>
+			<text lang="uk">Мова програми та OPDS:</text>
+			<text lang="de">GUI- und OPDS-Sprache:</text>
+			<text lang="es">Idioma de GUI y OPDS:</text>
+			<text lang="fr">Langue de l'interface et OPDS:</text>
+			<text lang="pl">Język interfejsu i OPDS:</text>
+		</property>
+		<property form="MainForm" ctrl="closeToTray">
+			<text lang="en">Close or minimize to tray</text>
+			<text lang="ru">Скрывать в трей</text>
+			<text lang="uk">Приховувати в трей</text>
+			<text lang="de">In Systemleiste minimieren</text>
+			<text lang="es">Cerrar o minimizar a la bandeja</text>
+			<text lang="fr">Fermer ou réduire dans la barre</text>
+			<text lang="pl">Zamknij lub minimalizuj do zasobnika</text>
+		</property>
+		<property form="MainForm" ctrl="startMinimized">
+			<text lang="en">Start minimized</text>
+			<text lang="ru">Стартовать минимизированным</text>
+			<text lang="uk">Запускати мінімізованим</text>
+			<text lang="de">Minimiert starten</text>
+			<text lang="es">Iniciar minimizado</text>
+			<text lang="fr">Démarrer réduit</text>
+			<text lang="pl">Uruchom zminimalizowany</text>
+		</property>
+		<property form="MainForm" ctrl="startWithWindows">
+			<text lang="en">Start with Windows</text>
+			<text lang="ru">Стартовать вместе с Windows</text>
+			<text lang="uk">Запускати разом з Windows</text>
+			<text lang="de">Mit Windows starten</text>
+			<text lang="es">Iniciar con Windows</text>
+			<text lang="fr">Démarrer avec Windows</text>
+			<text lang="pl">Uruchom razem z systemem Windows</text>
+		</property>
+		<property form="MainForm" ctrl="saveLog">
+			<text lang="en">Save log to file</text>
+			<text lang="ru">Сохранять лог в файл</text>
+			<text lang="uk">Зберігати лог у файл</text>
+			<text lang="de">Log in Datei speichern</text>
+			<text lang="es">Guardar log en archivo</text>
+			<text lang="fr">Sauvegarder le log dans un fichier</text>
+			<text lang="pl">Zapisz dziennik do pliku</text>
+		</property>
+		<property form="MainForm" ctrl="darkTheme">
+			<text lang="en">Dark theme</text>
+			<text lang="ru">Темная тема</text>
+			<text lang="uk">Темна тема</text>
+			<text lang="de">Dunkles Thema</text>
+			<text lang="es">Tema oscuro</text>
+			<text lang="fr">Thème sombre</text>
+			<text lang="pl">Ciemny motyw</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage1">
+			<text lang="en">Scanner</text>
+			<text lang="ru">Сканер</text>
+			<text lang="uk">Сканер</text>
+			<text lang="de">Scanner</text>
+			<text lang="es">Escáner</text>
+			<text lang="fr">Scanner</text>
+			<text lang="pl">Skaner</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage2">
+			<text lang="en">Server</text>
+			<text lang="ru">Сервер</text>
+			<text lang="uk">Сервер</text>
+			<text lang="de">Server</text>
+			<text lang="es">Servidor</text>
+			<text lang="fr">Serveur</text>
+			<text lang="pl">Serwer</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage3">
+			<text lang="en">Misc</text>
+			<text lang="ru">Разное</text>
+			<text lang="uk">Різне</text>
+			<text lang="de">Verschiedenes</text>
+			<text lang="es">Varios</text>
+			<text lang="fr">Divers</text>
+			<text lang="pl">Różne</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage4">
+			<text lang="en">About</text>
+			<text lang="ru">О программе</text>
+			<text lang="uk">Про програму</text>
+			<text lang="de">Info</text>
+			<text lang="es">Acerca</text>
+			<text lang="fr">À propos</text>
+			<text lang="pl">O programie</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage5">
+			<text lang="en">Auth</text>
+			<text lang="ru">Авторизация</text>
+			<text lang="uk">Авторизація</text>
+			<text lang="de">Zugang</text>
+			<text lang="es">Acceso</text>
+			<text lang="fr">Accès</text>
+			<text lang="pl">Uwierzytelnianie</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage6">
+			<text lang="en">OPDS catalog</text>
+			<text lang="ru">OPDS каталог</text>
+			<text lang="uk">OPDS каталог</text>
+			<text lang="de">OPDS-Katalog</text>
+			<text lang="es">Catálogo OPDS</text>
+			<text lang="fr">Catalogue OPDS</text>
+			<text lang="pl">Katalog OPDS</text>
+		</property>
+		<property form="MainForm" ctrl="tabPage7">
+			<text lang="en">OPDS Routes</text>
+			<text lang="ru">OPDS маршруты</text>
+			<text lang="uk">OPDS маршрути</text>
+			<text lang="de">OPDS-Routen</text>
+			<text lang="es">Rutas OPDS</text>
+			<text lang="fr">Routes OPDS</text>
+			<text lang="pl">Ścieżki OPDS</text>
+		</property>
+		<property form="MainForm" ctrl="exitMenuItem">
+			<text lang="en">Exit</text>
+			<text lang="ru">Выход</text>
+			<text lang="uk">Вихід</text>
+			<text lang="de">Beenden</text>
+			<text lang="es">Salir</text>
+			<text lang="fr">Quitter</text>
+			<text lang="pl">Wyjście</text>
+		</property>
+		<property form="MainForm" ctrl="filterByLanguage">
+			<text lang="en">Books in interface language only</text>
+			<text lang="ru">Только книги на языке интерфейса</text>
+			<text lang="uk">Тільки книги мовою інтерфейсу</text>
+			<text lang="de">Nur Bücher in Oberflächensprache</text>
+			<text lang="es">Solo libros en idioma de interfaz</text>
+			<text lang="fr">Livres dans la langue de l'interface uniquement</text>
+			<text lang="pl">Tylko książki w języku interfejsu</text>
+		</property>
+		<property form="MainForm" ctrl="openPort">
+			<text lang="en">Forward port on router</text>
+			<text lang="ru">Форвардить порт на роутере</text>
+			<text lang="uk">Перенаправити порт на роутері</text>
+			<text lang="de">Port am Router weiterleiten</text>
+			<text lang="es">Reenviar puerto en router</text>
+			<text lang="fr">Rediriger le port sur le routeur</text>
+			<text lang="pl">Przekieruj port na routerze</text>
+		</property>
+		<property form="MainForm" ctrl="label13">
+			<text lang="en">OPDS root:</text>
+			<text lang="ru">Префикс OPDS:</text>
+			<text lang="uk">Префікс OPDS:</text>
+			<text lang="de">OPDS-Root:</text>
+			<text lang="es">Raíz OPDS:</text>
+			<text lang="fr">Racine OPDS:</text>
+			<text lang="pl">Katalog główny OPDS:</text>
+		</property>
+		<property form="MainForm" ctrl="intIPlabel">
+			<text lang="en">Local OPDS URL:</text>
+			<text lang="ru">Локальный URL OPDS:</text>
+			<text lang="uk">Локальна URL-адреса OPDS:</text>
+			<text lang="de">Lokale OPDS-URL:</text>
+			<text lang="es">URL OPDS local:</text>
+			<text lang="fr">URL OPDS locale:</text>
+			<text lang="pl">Lokalny adres URL OPDS:</text>
+		</property>
+		<property form="MainForm" ctrl="extIPlabel">
+			<text lang="en">External OPDS URL:</text>
+			<text lang="ru">Внешний URL OPDS:</text>
+			<text lang="uk">Зовнішня URL-адреса OPDS:</text>
+			<text lang="de">Externe OPDS-URL:</text>
+			<text lang="es">URL OPDS externa:</text>
+			<text lang="fr">URL OPDS externe:</text>
+			<text lang="pl">Zewnętrzny adres URL OPDS:</text>
+		</property>
+		<property form="MainForm" ctrl="label35">
+			<text lang="en">Local web URL:</text>
+			<text lang="ru">Локальный URL сайта:</text>
+			<text lang="uk">Локальна URL-адреса сайту:</text>
+			<text lang="de">Lokale Web-URL:</text>
+			<text lang="es">URL web local:</text>
+			<text lang="fr">URL web locale:</text>
+			<text lang="pl">Lokalny adres URL strony www:</text>
+		</property>
+		<property form="MainForm" ctrl="label34">
+			<text lang="en">External web URL:</text>
+			<text lang="ru">Внешний URL сайта:</text>
+			<text lang="uk">Зовнішня URL-адреса сайту:</text>
+			<text lang="de">Externe Web-URL:</text>
+			<text lang="es">URL web externa:</text>
+			<text lang="fr">URL web externe:</text>
+			<text lang="pl">Zewnętrzny adres URL strony www:</text>
+		</property>
+		<property form="MainForm" ctrl="appName">
+			<text lang="en">TinyOPDS server</text>
+			<text lang="ru">TinyOPDS сервер</text>
+			<text lang="uk">TinyOPDS сервер</text>
+			<text lang="de">TinyOPDS-Server</text>
+			<text lang="es">Servidor TinyOPDS</text>
+			<text lang="fr">Serveur TinyOPDS</text>
+			<text lang="pl">Serwer TinyOPDS</text>
+		</property>
+		<property form="MainForm" ctrl="label17">
+			<text lang="en">Project home page:</text>
+			<text lang="ru">Домашняя страница:</text>
+			<text lang="uk">Домашня сторінка:</text>
+			<text lang="de">Projekt-Homepage:</text>
+			<text lang="es">Página principal del proyecto:</text>
+			<text lang="fr">Page d'accueil du projet:</text>
+			<text lang="pl">Strona główna projektu:</text>
+		</property>
+		<property form="MainForm" ctrl="label18">
+			<text lang="en">Project license:</text>
+			<text lang="ru">Лицензия проекта:</text>
+			<text lang="uk">Ліцензія проекту:</text>
+			<text lang="de">Projekt-Lizenz:</text>
+			<text lang="es">Licencia del proyecto:</text>
+			<text lang="fr">Licence du projet:</text>
+			<text lang="pl">Licencja projektu:</text>
+		</property>
+		<property form="MainForm" ctrl="label20">
+			<text lang="en">Special thanks:</text>
+			<text lang="ru">Отдельное спасибо:</text>
+			<text lang="uk">Особлива подяка:</text>
+			<text lang="de">Besonderen Dank an:</text>
+			<text lang="es">Agradecimientos especiales:</text>
+			<text lang="fr">Remerciements spéciaux:</text>
+			<text lang="pl">Specjalne podziękowania:</text>
+		</property>
+		<property form="MainForm" ctrl="label21">
+			<text lang="en">Database file name:</text>
+			<text lang="ru">Имя файла базы данных:</text>
+			<text lang="uk">Ім'я файлу бази даних:</text>
+			<text lang="de">Name der Datenbankdatei:</text>
+			<text lang="es">Archivo de base de datos:</text>
+			<text lang="fr">Fichier base de données :</text>
+			<text lang="pl">Plik bazy danych:</text>
+		</property>
+		<property form="MainForm" ctrl="useHTTPAuth">
+			<text lang="en">Use HTTP basic authentication</text>
+			<text lang="ru">Использовать базовую авторизацию HTTP</text>
+			<text lang="uk">Використовувати базову авторизацію HTTP</text>
+			<text lang="de">HTTP-Basisauthentifizierung verwenden</text>
+			<text lang="es">Usar autenticación básica HTTP</text>
+			<text lang="fr">Utiliser l'authentification HTTP de base</text>
+			<text lang="pl">Używaj podstawowego uwierzytelniania HTTP</text>
+		</property>
+		<property form="MainForm" ctrl="rememberClients">
+			<text lang="en">Remember authorized clients</text>
+			<text lang="ru">Помнить авторизованных клиентов</text>
+			<text lang="uk">Запам'ятовувати авторизованих клієнтів</text>
+			<text lang="de">Autorisierte Clients merken</text>
+			<text lang="es">Recordar clientes autorizados</text>
+			<text lang="fr">Se souvenir des clients autorisés</text>
+			<text lang="pl">Pamiętaj autoryzowanych klientów</text>
+		</property>
+		<property form="MainForm" ctrl="label22">
+			<text lang="en">Log verbosity level:</text>
+			<text lang="ru">Детализация лог-файла:</text>
+			<text lang="uk">Деталізація лог-файлу:</text>
+			<text lang="de">Log-Detailgrad:</text>
+			<text lang="es">Nivel de detalle del log:</text>
+			<text lang="fr">Niveau de détail du log:</text>
+			<text lang="pl">Poziom szczegółowości dziennika:</text>
+		</property>
+		<property form="MainForm" ctrl="label23">
+			<text lang="en">Total requests:</text>
+			<text lang="ru">Всего запросов:</text>
+			<text lang="uk">Всього запитів:</text>
+			<text lang="de">Anfragen gesamt:</text>
+			<text lang="es">Total de solicitudes:</text>
+			<text lang="fr">Total des requêtes:</text>
+			<text lang="pl">Liczba żądań:</text>
+		</property>
+		<property form="MainForm" ctrl="label25">
+			<text lang="en">Books sent:</text>
+			<text lang="ru">Отдано книг:</text>
+			<text lang="uk">Віддано книг:</text>
+			<text lang="de">Bücher gesendet:</text>
+			<text lang="es">Libros enviados:</text>
+			<text lang="fr">Livres envoyés:</text>
+			<text lang="pl">Wysłano książek:</text>
+		</property>
+		<property form="MainForm" ctrl="label27">
+			<text lang="en">Images sent:</text>
+			<text lang="ru">Отдано картинок:</text>
+			<text lang="uk">Віддано зображень:</text>
+			<text lang="de">Bilder gesendet:</text>
+			<text lang="es">Imágenes enviadas:</text>
+			<text lang="fr">Images envoyées:</text>
+			<text lang="pl">Wysłano obrazów:</text>
+		</property>
+		<property form="MainForm" ctrl="label26">
+			<text lang="en">Unique clients:</text>
+			<text lang="ru">Уникальных клиентов:</text>
+			<text lang="uk">Унікальних клієнтів:</text>
+			<text lang="de">Eindeutige Clients:</text>
+			<text lang="es">Clientes únicos:</text>
+			<text lang="fr">Clients uniques:</text>
+			<text lang="pl">Unikalni klienci:</text>
+		</property>
+		<property form="MainForm" ctrl="label28">
+			<text lang="en">Successful logins:</text>
+			<text lang="ru">Успешных входов:</text>
+			<text lang="uk">Успішних входів:</text>
+			<text lang="de">Erfolgreiche Anmeldungen:</text>
+			<text lang="es">Inicios de sesión exitosos:</text>
+			<text lang="fr">Connexions réussies:</text>
+			<text lang="pl">Pomyślne logowania:</text>
+		</property>
+		<property form="MainForm" ctrl="label30">
+			<text lang="en">Failed logins:</text>
+			<text lang="ru">Неверных входов:</text>
+			<text lang="uk">Невірних входів:</text>
+			<text lang="de">Fehlgeschlagene Anmeldungen:</text>
+			<text lang="es">Inicios de sesión fallidos:</text>
+			<text lang="fr">Connexions échouées:</text>
+			<text lang="pl">Nieudane logowania:</text>
+		</property>
+		<property form="MainForm" ctrl="label31">
+			<text lang="en">Banned clients:</text>
+			<text lang="ru">Заблокировано:</text>
+			<text lang="uk">Заблоковано:</text>
+			<text lang="de">Gesperrte Clients:</text>
+			<text lang="es">Clientes bloqueados:</text>
+			<text lang="fr">Clients bloqués:</text>
+			<text lang="pl">Zbanowani klienci:</text>
+		</property>
+		<property form="MainForm" ctrl="banClients">
+			<text lang="en">Ban clients after</text>
+			<text lang="ru">Блокировать клиентов после</text>
+			<text lang="uk">Блокувати клієнтів після</text>
+			<text lang="de">Clients sperren nach</text>
+			<text lang="es">Bloquear clientes después de</text>
+			<text lang="fr">Bloquer les clients après</text>
+			<text lang="pl">Banuj klientów po</text>
+		</property>
+		<property form="MainForm" ctrl="label24">
+			<text lang="en">failed attempts</text>
+			<text lang="ru">неверных попыток</text>
+			<text lang="uk">невірних спроб</text>
+			<text lang="de">fehlgeschlagenen Versuchen</text>
+			<text lang="es">intentos fallidos</text>
+			<text lang="fr">tentatives échouées</text>
+			<text lang="pl">nieudanych próbach</text>
+		</property>
+		<property form="MainForm" ctrl="label32">
+			<text lang="en">Check for update:</text>
+			<text lang="ru">Проверять обновление:</text>
+			<text lang="uk">Перевіряти оновлення:</text>
+			<text lang="de">Nach Updates suchen:</text>
+			<text lang="es">Buscar actualizaciones:</text>
+			<text lang="fr">Vérifier les mises à jour:</text>
+			<text lang="pl">Sprawdź aktualizacje:</text>
+		</property>
+		<property form="MainForm" ctrl="viewLogFile">
+			<text lang="en">View log file</text>
+			<text lang="ru">Открыть лог-файл</text>
+			<text lang="uk">Відкрити лог-файл</text>
+			<text lang="de">Log-Datei anzeigen</text>
+			<text lang="es">Ver archivo de log</text>
+			<text lang="fr">Voir le fichier de log</text>
+			<text lang="pl">Zobacz plik dziennika</text>
+		</property>
+		<property form="MainForm" ctrl="label36">
+			<text lang="en">Items per OPDS page:</text>
+			<text lang="ru">Число элементов на странице OPDS:</text>
+			<text lang="uk">Кількість елементів на сторінці OPDS:</text>
+			<text lang="de">Elemente pro OPDS-Seite:</text>
+			<text lang="es">Elementos por página OPDS:</text>
+			<text lang="fr">Éléments par page OPDS:</text>
+			<text lang="pl">Pozycji na stronie OPDS:</text>
+		</property>
+		<property form="MainForm" ctrl="label37">
+			<text lang="en">Items per web page:</text>
+			<text lang="ru">Число элементов на web-странице:</text>
+			<text lang="uk">Кількість елементів на web-сторінці:</text>
+			<text lang="de">Elemente pro Web-Seite:</text>
+			<text lang="es">Elementos por página web:</text>
+			<text lang="fr">Éléments par page web:</text>
+			<text lang="pl">Pozycji na stronie www:</text>
+		</property>
+		<property form="MainForm" ctrl="label38">
+			<text lang="en">Items sort order:</text>
+			<text lang="ru">Порядок сортировки:</text>
+			<text lang="uk">Порядок сортування:</text>
+			<text lang="de">Sortierreihenfolge:</text>
+			<text lang="es">Orden de clasificación:</text>
+			<text lang="fr">Ordre de tri:</text>
+			<text lang="pl">Kolejność sortowania:</text>
+		</property>
+		<property form="MainForm" ctrl="label39">
+			<text lang="en">"New books" check time:</text>
+			<text lang="ru">Период для "новых книг":</text>
+			<text lang="uk">Період для "нових книг":</text>
+			<text lang="de">Zeitraum für "neue Bücher":</text>
+			<text lang="es">Período de verificación de "libros nuevos":</text>
+			<text lang="fr">Période de vérification des "nouveaux livres":</text>
+			<text lang="pl">Okres sprawdzania „nowych książek”:</text>
+		</property>
+		<property form="MainForm" ctrl="checkBox2">
+			<text lang="en">Use authors aliases</text>
+			<text lang="ru">Использовать алиасы для авторов</text>
+			<text lang="uk">Використовувати псевдоніми для авторів</text>
+			<text lang="de">Autoren-Aliasse verwenden</text>
+			<text lang="es">Usar alias de autores</text>
+			<text lang="fr">Utiliser les alias d'auteurs</text>
+			<text lang="pl">Używaj aliasów autorów</text>
+		</property>
+
+		<property form="MainForm" ctrl="clearDownloadsButton">
+			<text lang="en">Clear download history</text>
+			<text lang="ru">Очистить историю загрузок</text>
+			<text lang="uk">Очистити історію завантажень</text>
+			<text lang="de">Download-Verlauf löschen</text>
+			<text lang="es">Borrar historial de descargas</text>
+			<text lang="fr">Effacer l’historique des téléchargements</text>
+			<text lang="pl">Wyczyść historię pobierania</text>
+		</property>
+
+		<property>
+			<text lang="en">Are you sure you want to clear download history?</text>
+			<text lang="ru">Вы уверены, что хотите очистить историю загрузок?</text>
+			<text lang="uk">Ви впевнені, що хочете очистити історію завантажень?</text>
+			<text lang="de">Möchten Sie den Download-Verlauf wirklich löschen?</text>
+			<text lang="es">¿Está seguro de que desea borrar el historial de descargas?</text>
+			<text lang="fr">Êtes-vous sûr de vouloir effacer l’historique des téléchargements?</text>
+			<text lang="pl">Czy na pewno chcesz wyczyścić historię pobierania?</text>
+		</property>
+
+		<property>
+			<text lang="en">Confirmation</text>
+			<text lang="ru">Подтверждение</text>
+			<text lang="uk">Підтвердження</text>
+			<text lang="de">Bestätigung</text>
+			<text lang="es">Confirmación</text>
+			<text lang="fr">Confirmation</text>
+			<text lang="pl">Potwierdzenie</text>
+		</property>
+
+		<property>
+			<text lang="en">Downloaded books</text>
+			<text lang="ru">Загруженные книги</text>
+			<text lang="uk">Завантажені книги</text>
+			<text lang="de">Heruntergeladene Bücher</text>
+			<text lang="es">Libros descargados</text>
+			<text lang="fr">Livres téléchargés</text>
+			<text lang="pl">Pobrane książki</text>
+		</property>
+
+		<property>
+			<text lang="en">By download date</text>
+			<text lang="ru">По дате загрузки</text>
+			<text lang="uk">За датою завантаження</text>
+			<text lang="de">Nach Download-Datum</text>
+			<text lang="es">Por fecha de descarga</text>
+			<text lang="fr">Par date de téléchargement</text>
+			<text lang="pl">Według daty pobrania</text>
+		</property>
+
+		<property>
+			<text lang="en">Alphabetically</text>
+			<text lang="ru">По алфавиту</text>
+			<text lang="uk">За алфавітом</text>
+			<text lang="de">Alphabetisch</text>
+			<text lang="es">Alfabéticamente</text>
+			<text lang="fr">Alphabétiquement</text>
+			<text lang="pl">Alfabetycznie</text>
+		</property>
+
+		<property>
+			<text lang="en">Read</text>
+			<text lang="ru">Читать</text>
+			<text lang="uk">Читати</text>
+			<text lang="de">Lesen</text>
+			<text lang="es">Leer</text>
+			<text lang="fr">Lire</text>
+			<text lang="pl">Czytaj</text>
+		</property>
+
+		<property>
+			<text lang="en">Your download history</text>
+			<text lang="ru">Ваша история загрузок</text>
+			<text lang="uk">Ваша історія завантажень</text>
+			<text lang="de">Ihr Download-Verlauf</text>
+			<text lang="es">Su historial de descargas</text>
+			<text lang="fr">Votre historique de téléchargements</text>
+			<text lang="pl">Twoja historia pobierania</text>
+		</property>
+
+		<property>
+			<text lang="en">Your download history is empty</text>
+			<text lang="ru">Ваша история загрузок пуста</text>
+			<text lang="uk">Ваша історія завантажень порожня</text>
+			<text lang="de">Ihr Download-Verlauf ist leer</text>
+			<text lang="es">Su historial de descargas está vacío</text>
+			<text lang="fr">Votre historique de téléchargements est vide</text>
+			<text lang="pl">Twoja historia pobierania jest pusta</text>
+		</property>
+
+		<property>
+			<text lang="en">No downloaded books</text>
+			<text lang="ru">Нет загруженных книг</text>
+			<text lang="uk">Немає завантажених книг</text>
+			<text lang="de">Keine heruntergeladenen Bücher</text>
+			<text lang="es">No hay libros descargados</text>
+			<text lang="fr">Aucun livre téléchargé</text>
+			<text lang="pl">Brak pobranych książek</text>
+		</property>
+
+		<property>
+			<text lang="en">Downloaded books alphabetically</text>
+			<text lang="ru">Загруженные книги по алфавиту</text>
+			<text lang="uk">Завантажені книги за алфавітом</text>
+			<text lang="de">Heruntergeladene Bücher alphabetisch</text>
+			<text lang="es">Libros descargados alfabéticamente</text>
+			<text lang="fr">Livres téléchargés par ordre alphabétique</text>
+			<text lang="pl">Pobrane książki alfabetycznie</text>
+		</property>
+		<property>
+			<text lang="en">Downloaded books by date</text>
+			<text lang="ru">Загруженные книги по дате</text>
+			<text lang="uk">Завантажені книги за датою</text>
+			<text lang="de">Heruntergeladene Bücher nach Datum</text>
+			<text lang="es">Libros descargados por fecha</text>
+			<text lang="fr">Livres téléchargés par date</text>
+			<text lang="pl">Pobrane książki według daty</text>
+		</property>
+		<property>
+			<text lang="en">{0} downloaded books</text>
+			<text lang="ru">{0} загруженная книга</text>
+			<text lang="uk">{0} завантажена книга</text>
+			<text lang="de">{0} heruntergeladene Bücher</text>
+			<text lang="es">{0} libros descargados</text>
+			<text lang="fr">{0} livres téléchargés</text>
+			<text lang="pl">{0} pobrana książka</text>
+		</property>
+		
+		<property>
+			<text lang="en">{0} books (by download date)</text>
+			<text lang="ru">{0} книг (по дате загрузки)</text>
+			<text lang="uk">{0} книг (за датою завантаження)</text>
+			<text lang="de">{0} Bücher (nach Download-Datum)</text>
+			<text lang="es">{0} libros (por fecha de descarga)</text>
+			<text lang="fr">{0} livres (par date de téléchargement)</text>
+			<text lang="pl">{0} książek (według daty pobrania)</text>
+		</property>
+
+		<property>
+			<text lang="en">Books by authors</text>
+			<text lang="ru">Книги по авторам</text>
+			<text lang="uk">Книги за авторами</text>
+			<text lang="de">Bücher nach Autoren</text>
+			<text lang="es">Libros por autores</text>
+			<text lang="fr">Livres par auteurs</text>
+			<text lang="pl">Książki według autorów</text>
+		</property>
+
+		<property>
+			<text lang="en">Total authors on {0}: {1}</text>
+			<text lang="ru">Всего авторов на {0}: {1}</text>
+			<text lang="uk">Всього авторів на {0}: {1}</text>
+			<text lang="de">Autoren gesamt auf {0}: {1}</text>
+			<text lang="es">Total de autores en {0}: {1}</text>
+			<text lang="fr">Total d'auteurs sur {0}: {1}</text>
+			<text lang="pl">Liczba autorów na {0}: {1}</text>
+		</property>
+		<property>
+			<text lang="en">Books: {0}</text>
+			<text lang="ru">Книг: {0}</text>
+			<text lang="uk">Книг: {0}</text>
+			<text lang="de">Bücher: {0}</text>
+			<text lang="es">Libros: {0}</text>
+			<text lang="fr">Livres: {0}</text>
+			<text lang="pl">Książki: {0}</text>
+		</property>
+		<property>
+			<text lang="en">{0} books</text>
+			<text lang="ru">{0} книг</text>
+			<text lang="uk">{0} книг</text>
+			<text lang="de">{0} Bücher</text>
+			<text lang="es">{0} libros</text>
+			<text lang="fr">{0} livres</text>
+			<text lang="pl">{0} książek</text>
+		</property>
+		<property>
+			<text lang="en">Books by author </text>
+			<text lang="ru">Книги автора </text>
+			<text lang="uk">Книги автора </text>
+			<text lang="de">Bücher von Autor </text>
+			<text lang="es">Libros del autor </text>
+			<text lang="fr">Livres de l'auteur </text>
+			<text lang="pl">Książki autora </text>
+		</property>
+		<property>
+			<text lang="en">By authors</text>
+			<text lang="ru">По авторам</text>
+			<text lang="uk">За авторами</text>
+			<text lang="de">Nach Autoren</text>
+			<text lang="es">Por autores</text>
+			<text lang="fr">Par auteurs</text>
+			<text lang="pl">Według autorów</text>
+		</property>
+
+		<property>
+			<text lang="en">{0} books by 1 author</text>
+			<text lang="ru">{0} книга от 1 автор</text>
+			<text lang="uk">{0} книга від 1 автор</text>
+			<text lang="de">{0} Bücher von 1 Autor</text>
+			<text lang="es">{0} libros de 1 autor</text>
+			<text lang="fr">{0} livres de 1 auteur</text>
+			<text lang="pl">{0} książka od 1 autora</text>
+		</property>
+		<property>
+			<text lang="en">{0} books by {1} authors</text>
+			<text lang="ru">{0} книга от {1} автор</text>
+			<text lang="uk">{0} книга від {1} автор</text>
+			<text lang="de">{0} Bücher von {1} Autoren</text>
+			<text lang="es">{0} libros de {1} autores</text>
+			<text lang="fr">{0} livres de {1} auteurs</text>
+			<text lang="pl">{0} książka od {1} autor</text>
+		</property>
+
+		<property>
+			<text lang="en">Authors starting with «{0}»</text>
+			<text lang="ru">Авторы, начинающиеся с «{0}»</text>
+			<text lang="uk">Автори, що починаються з «{0}»</text>
+			<text lang="de">Autoren beginnend mit «{0}»</text>
+			<text lang="es">Autores que comienzan con «{0}»</text>
+			<text lang="fr">Auteurs commençant par «{0}»</text>
+			<text lang="pl">Autorzy zaczynający się na «{0}»</text>
+		</property>
+		<property>
+			<text lang="en">Search results for books: «{0}»</text>
+			<text lang="ru">Результаты поиска книг: «{0}»</text>
+			<text lang="uk">Результати пошуку книг: «{0}»</text>
+			<text lang="de">Suchergebnisse für Bücher: «{0}»</text>
+			<text lang="es">Resultados de búsqueda de libros: «{0}»</text>
+			<text lang="fr">Résultats de recherche pour les livres : «{0}»</text>
+			<text lang="pl">Wyniki wyszukiwania książek: «{0}»</text>
+		</property>
+		<property>
+			<text lang="en">Search in authors</text>
+			<text lang="ru">Поиск среди авторов</text>
+			<text lang="uk">Пошук серед авторів</text>
+			<text lang="de">Suche in Autoren</text>
+			<text lang="es">Buscar entre autores</text>
+			<text lang="fr">Rechercher parmi les auteurs</text>
+			<text lang="pl">Szukaj wśród autorów</text>
+		</property>
+		<property>
+			<text lang="en">Search results for authors: «{0}»</text>
+			<text lang="ru">Результаты поиска авторов: «{0}»</text>
+			<text lang="uk">Результати пошуку авторів: «{0}»</text>
+			<text lang="de">Suchergebnisse für Autoren: «{0}»</text>
+			<text lang="es">Resultados de búsqueda de autores: «{0}»</text>
+			<text lang="fr">Résultats de recherche pour les auteurs : «{0}»</text>
+			<text lang="pl">Wyniki wyszukiwania autorów: «{0}»</text>
+		</property>
+		<property>
+			<text lang="en">Search in book titles</text>
+			<text lang="ru">Поиск в названиях книг</text>
+			<text lang="uk">Пошук у назвах книг</text>
+			<text lang="de">Suche in Buchtiteln</text>
+			<text lang="es">Buscar en títulos de libros</text>
+			<text lang="fr">Rechercher dans les titres de livres</text>
+			<text lang="pl">Szukaj w tytułach książek</text>
+		</property>
+		<property>
+			<text lang="en">Books starting with «{0}»</text>
+			<text lang="ru">Книги, начинающиеся с «{0}»</text>
+			<text lang="uk">Книги, що починаються з «{0}»</text>
+			<text lang="de">Bücher beginnend mit «{0}»</text>
+			<text lang="es">Libros que comienzan con «{0}»</text>
+			<text lang="fr">Livres commençant par «{0}»</text>
+			<text lang="pl">Książki zaczynające się od «{0}»</text>
+		</property>
+		<property>
+			<text lang="en">By series</text>
+			<text lang="ru">По сериям</text>
+			<text lang="uk">За серіями</text>
+			<text lang="de">Nach Serien</text>
+			<text lang="es">Por series</text>
+			<text lang="fr">Par séries</text>
+			<text lang="pl">Według cykli</text>
+		</property>
+		<property>
+			<text lang="en">{0} books by {1} series</text>
+			<text lang="ru">{0} книг в {1} сериях</text>
+			<text lang="uk">{0} книг у {1} серіях</text>
+			<text lang="de">{0} Bücher in {1} Serien</text>
+			<text lang="es">{0} libros en {1} series</text>
+			<text lang="fr">{0} livres en {1} séries</text>
+			<text lang="pl">{0} książek w {1} cyklach</text>
+		</property>
+		<property>
+			<text lang="en">By genres</text>
+			<text lang="ru">По жанрам</text>
+			<text lang="uk">За жанрами</text>
+			<text lang="de">Nach Genres</text>
+			<text lang="es">Por géneros</text>
+			<text lang="fr">Par genres</text>
+			<text lang="pl">Według gatunków</text>
+		</property>
+		<property>
+			<text lang="en">Books grouped by genres</text>
+			<text lang="ru">Книги, сгруппированные по жанрам</text>
+			<text lang="uk">Книги, згруповані за жанрами</text>
+			<text lang="de">Nach Genres gruppierte Bücher</text>
+			<text lang="es">Libros agrupados por géneros</text>
+			<text lang="fr">Livres groupés par genres</text>
+			<text lang="pl">Książki pogrupowane według gatunków</text>
+		</property>
+		<property>
+			<text lang="en">Books by genres</text>
+			<text lang="ru">Книги по жанрам</text>
+			<text lang="uk">Книги за жанрами</text>
+			<text lang="de">Bücher nach Genres</text>
+			<text lang="es">Libros por géneros</text>
+			<text lang="fr">Livres par genres</text>
+			<text lang="pl">Książki według gatunków</text>
+		</property>
+		<property>
+			<text lang="en">Books by genre: </text>
+			<text lang="ru">Книги по жанру: </text>
+			<text lang="uk">Книги за жанром: </text>
+			<text lang="de">Bücher nach Genre: </text>
+			<text lang="es">Libros por género: </text>
+			<text lang="fr">Livres par genre : </text>
+			<text lang="pl">Książki z gatunku: </text>
+		</property>
+		<property>
+			<text lang="en">Genre: {0}</text>
+			<text lang="ru">Жанр: {0}</text>
+			<text lang="uk">Жанр: {0}</text>
+			<text lang="de">Genre: {0}</text>
+			<text lang="es">Género: {0}</text>
+			<text lang="fr">Genre : {0}</text>
+			<text lang="pl">Gatunek: {0}</text>
+		</property>
+		<property>
+			<text lang="en">Book series</text>
+			<text lang="ru">Книжные серии</text>
+			<text lang="uk">Книжкові серії</text>
+			<text lang="de">Buchserien</text>
+			<text lang="es">Series de libros</text>
+			<text lang="fr">Séries de livres</text>
+			<text lang="pl">Cykle książek</text>
+		</property>
+		<property>
+			<text lang="en">Total series on {0}: {1}</text>
+			<text lang="ru">Всего серий на {0}: {1}</text>
+			<text lang="uk">Всього серій на {0}: {1}</text>
+			<text lang="de">Serien gesamt auf {0}: {1}</text>
+			<text lang="es">Total de series en {0}: {1}</text>
+			<text lang="fr">Total de séries sur {0}: {1}</text>
+			<text lang="pl">Liczba cykli na {0}: {1}</text>
+		</property>
+		<property>
+			<text lang="en">{0} books in {1}</text>
+			<text lang="ru">{0} книг в {1}</text>
+			<text lang="uk">{0} книг у {1}</text>
+			<text lang="de">{0} Bücher in {1}</text>
+			<text lang="es">{0} libros en {1}</text>
+			<text lang="fr">{0} livres dans {1}</text>
+			<text lang="pl">{0} książek w {1}</text>
+		</property>
+		<property>
+			<text lang="en">Books in genre «{0}»: {1}</text>
+			<text lang="ru">Книги в жанре «{0}»: {1}</text>
+			<text lang="uk">Книги в жанрі «{0}»: {1}</text>
+			<text lang="de">Bücher im Genre «{0}»: {1}</text>
+			<text lang="es">Libros del género «{0}»: {1}</text>
+			<text lang="fr">Livres du genre «{0}»: {1}</text>
+			<text lang="pl">Książki z gatunku «{0}»: {1}</text>
+		</property>
+		<property>
+			<text lang="en">Hide window</text>
+			<text lang="ru">Скрыть окно</text>
+			<text lang="uk">Приховати вікно</text>
+			<text lang="de">Fenster ausblenden</text>
+			<text lang="es">Ocultar ventana</text>
+			<text lang="fr">Masquer la fenêtre</text>
+			<text lang="pl">Ukryj okno</text>
+		</property>
+		<property>
+			<text lang="en">Show window</text>
+			<text lang="ru">Показать окно</text>
+			<text lang="uk">Показати вікно</text>
+			<text lang="de">Fenster anzeigen</text>
+			<text lang="es">Mostrar ventana</text>
+			<text lang="fr">Afficher la fenêtre</text>
+			<text lang="pl">Pokaż okno</text>
+		</property>
+		<property>
+			<text lang="en">Minimize window</text>
+			<text lang="ru">Свернуть окно</text>
+			<text lang="uk">Згорнути вікно</text>
+			<text lang="de">Fenster minimieren</text>
+			<text lang="es">Minimizar ventana</text>
+			<text lang="fr">Réduire la fenêtre</text>
+			<text lang="pl">Minimalizuj okno</text>
+		</property>
+		<property>
+			<text lang="en">Restore window</text>
+			<text lang="ru">Показать окно</text>
+			<text lang="uk">Відновити вікно</text>
+			<text lang="de">Fenster wiederherstellen</text>
+			<text lang="es">Restaurar ventana</text>
+			<text lang="fr">Restaurer la fenêtre</text>
+			<text lang="pl">Przywróć okno</text>
+		</property>
+		<property>
+			<text lang="en">Can't find UPnP router, forwarding is not available</text>
+			<text lang="ru">Не могу найти UPnP роутер, форвардинг не доступен</text>
+			<text lang="uk">Не можу знайти UPnP роутер, переадресація недоступна</text>
+			<text lang="de">UPnP-Router nicht gefunden, Weiterleitung nicht verfügbar</text>
+			<text lang="es">No se puede encontrar el router UPnP, reenvío no disponible</text>
+			<text lang="fr">Impossible de trouver le routeur UPnP, redirection non disponible</text>
+			<text lang="pl">Nie można znaleźć routera UPnP, przekierowanie portów jest niedostępne</text>
+		</property>
+		<property>
+			<text lang="en">Invalid port value: value must be numeric and in range from 1 to 65535</text>
+			<text lang="ru">Неверный номер порта: значение должно быть в интервале от 1 до 65535</text>
+			<text lang="uk">Невірний номер порту: значення має бути в інтервалі від 1 до 65535</text>
+			<text lang="de">Ungültiger Port-Wert: Wert muss numerisch und im Bereich von 1 bis 65535 sein</text>
+			<text lang="es">Valor de puerto inválido: el valor debe ser numérico y estar entre 1 y 65535</text>
+			<text lang="fr">Valeur de port invalide: la valeur doit être numérique et comprise entre 1 et 65535</text>
+			<text lang="pl">Nieprawidłowa wartość portu: wartość musi być liczbą z zakresu od 1 do 65535</text>
+		</property>
+		<property>
+			<text lang="en">Invalid port value. Default value 8080 will be used</text>
+			<text lang="ru">Неверный номер порта. Будет использован номер 8080</text>
+			<text lang="uk">Невірний номер порту. Буде використано номер 8080</text>
+			<text lang="de">Ungültiger Port-Wert. Standardwert 8080 wird verwendet</text>
+			<text lang="es">Valor de puerto inválido. Se usará el valor predeterminado 8080</text>
+			<text lang="fr">Valeur de port invalide. La valeur par défaut 8080 sera utilisée</text>
+			<text lang="pl">Nieprawidłowa wartość portu. Zostanie użyta wartość domyślna 8080</text>
+		</property>
+		<property>
+			<text lang="en">version {0}.{1} {2}</text>
+			<text lang="ru">версия {0}.{1} {2}</text>
+			<text lang="uk">версія {0}.{1} {2}</text>
+			<text lang="de">Version {0}.{1} {2}</text>
+			<text lang="es">versión {0}.{1} {2}</text>
+			<text lang="fr">version {0}.{1} {2}</text>
+			<text lang="pl">wersja {0}.{1} {2}</text>
+		</property>
+		<property>
+			<text lang="en">Search authors</text>
+			<text lang="ru">Поиск авторов</text>
+			<text lang="uk">Пошук авторів</text>
+			<text lang="de">Autoren suchen</text>
+			<text lang="es">Buscar autores</text>
+			<text lang="fr">Rechercher des auteurs</text>
+			<text lang="pl">Szukaj autorów</text>
+		</property>
+		<property>
+			<text lang="en">Search authors by name</text>
+			<text lang="ru">Поиск авторов по имени</text>
+			<text lang="uk">Пошук авторів за іменем</text>
+			<text lang="de">Autoren nach Namen suchen</text>
+			<text lang="es">Buscar autores por nombre</text>
+			<text lang="fr">Rechercher des auteurs par nom</text>
+			<text lang="pl">Szukaj autorów według nazwiska</text>
+		</property>
+		<property>
+			<text lang="en">Search books</text>
+			<text lang="ru">Поиск книг</text>
+			<text lang="uk">Пошук книг</text>
+			<text lang="de">Bücher suchen</text>
+			<text lang="es">Buscar libros</text>
+			<text lang="fr">Rechercher des livres</text>
+			<text lang="pl">Szukaj książek</text>
+		</property>
+		<property>
+			<text lang="en">Search books by title</text>
+			<text lang="ru">Поиск книг по названию</text>
+			<text lang="uk">Пошук книг за назвою</text>
+			<text lang="de">Bücher nach Titel suchen</text>
+			<text lang="es">Buscar libros por título</text>
+			<text lang="fr">Rechercher des livres par titre</text>
+			<text lang="pl">Szukaj książek według tytułu</text>
+		</property>
+		<property>
+			<text lang="en">Found {0} author(s)</text>
+			<text lang="ru">Найдено авторов: {0}</text>
+			<text lang="uk">Знайдено авторів: {0}</text>
+			<text lang="de">Gefundene Autoren: {0}</text>
+			<text lang="es">Autores encontrados: {0}</text>
+			<text lang="fr">Auteurs trouvés : {0}</text>
+			<text lang="pl">Znaleziono autorów: {0}</text>
+		</property>
+		<property>
+			<text lang="en">Found {0} book(s)</text>
+			<text lang="ru">Найдено книг: {0}</text>
+			<text lang="uk">Знайдено книг: {0}</text>
+			<text lang="de">Gefundene Bücher: {0}</text>
+			<text lang="es">Libros encontrados: {0}</text>
+			<text lang="fr">Livres trouvés : {0}</text>
+			<text lang="pl">Znaleziono książek: {0}</text>
+		</property>
+		<property>
+			<text lang="en">(via transliteration)</text>
+			<text lang="ru">(через транслитерацию)</text>
+			<text lang="uk">(через транслітерацію)</text>
+			<text lang="de">(über Transliteration)</text>
+			<text lang="es">(mediante transliteración)</text>
+			<text lang="fr">(par translittération)</text>
+			<text lang="pl">(przez transliterację)</text>
+		</property>
+		<property>
+			<text lang="en">(partial match)</text>
+			<text lang="ru">(частичное совпадение)</text>
+			<text lang="uk">(частковий збіг)</text>
+			<text lang="de">(teilweise Übereinstimmung)</text>
+			<text lang="es">(coincidencia parcial)</text>
+			<text lang="fr">(correspondance partielle)</text>
+			<text lang="pl">(częściowe dopasowanie)</text>
+		</property>
+		<property>
+			<text lang="en">(phonetic match)</text>
+			<text lang="ru">(фонетическое совпадение)</text>
+			<text lang="uk">(фонетичний збіг)</text>
+			<text lang="de">(phonetische Übereinstimmung)</text>
+			<text lang="es">(coincidencia fonética)</text>
+			<text lang="fr">(correspondance phonétique)</text>
+			<text lang="pl">(fonetyczne dopasowanie)</text>
+		</property>
+		<property>
+			<text lang="en">Translation:</text>
+			<text lang="ru">Перевод:</text>
+			<text lang="uk">Переклад:</text>
+			<text lang="de">Übersetzung:</text>
+			<text lang="es">Traducción:</text>
+			<text lang="fr">Traduction:</text>
+			<text lang="pl">Tłumaczenie:</text>
+		</property>
+		<property>
+			<text lang="en">Year of publication:</text>
+			<text lang="ru">Год публикации:</text>
+			<text lang="uk">Рік публікації:</text>
+			<text lang="de">Erscheinungsjahr:</text>
+			<text lang="es">Año de publicación:</text>
+			<text lang="fr">Année de publication:</text>
+			<text lang="pl">Rok publikacji:</text>
+		</property>
+		<property>
+			<text lang="en">Format:</text>
+			<text lang="ru">Формат:</text>
+			<text lang="uk">Формат:</text>
+			<text lang="de">Format:</text>
+			<text lang="es">Formato:</text>
+			<text lang="fr">Format:</text>
+			<text lang="pl">Format:</text>
+		</property>
+		<property>
+			<text lang="en">Size:</text>
+			<text lang="ru">Размер:</text>
+			<text lang="uk">Розмір:</text>
+			<text lang="de">Größe:</text>
+			<text lang="es">Tamaño:</text>
+			<text lang="fr">Taille:</text>
+			<text lang="pl">Rozmiar:</text>
+		</property>
+		<property>
+			<text lang="en">Series:</text>
+			<text lang="ru">Серия:</text>
+			<text lang="uk">Серія:</text>
+			<text lang="de">Serie:</text>
+			<text lang="es">Serie:</text>
+			<text lang="fr">Série:</text>
+			<text lang="pl">Cykl:</text>
+		</property>
+		<property>
+			<text lang="en">All books by author {0}</text>
+			<text lang="ru">Все книги автора {0}</text>
+			<text lang="uk">Всі книги автора {0}</text>
+			<text lang="de">Alle Bücher von Autor {0}</text>
+			<text lang="es">Todos los libros del autor {0}</text>
+			<text lang="fr">Tous les livres de l'auteur {0}</text>
+			<text lang="pl">Wszystkie książki autora {0}</text>
+		</property>
+		<property>
+			<text lang="en">All books by series {0}</text>
+			<text lang="ru">Все книги серии {0}</text>
+			<text lang="uk">Всі книги серії {0}</text>
+			<text lang="de">Alle Bücher der Serie {0}</text>
+			<text lang="es">Todos los libros de la serie {0}</text>
+			<text lang="fr">Tous les livres de la série {0}</text>
+			<text lang="pl">Wszystkie książki z cyklu {0}</text>
+		</property>
+		<property>
+			<text lang="en">Probably, port {0} is already in use. Please try different port value.</text>
+			<text lang="ru">Вероятно, порт {0} уже используется. Попробуйте другое значение.</text>
+			<text lang="uk">Ймовірно, порт {0} вже використовується. Спробуйте інше значення.</text>
+			<text lang="de">Port {0} wird wahrscheinlich bereits verwendet. Bitte versuchen Sie einen anderen Port-Wert.</text>
+			<text lang="es">Probablemente el puerto {0} ya esté en uso. Intente con un valor de puerto diferente.</text>
+			<text lang="fr">Le port {0} est probablement déjà utilisé. Veuillez essayer une valeur de port différente.</text>
+			<text lang="pl">Prawdopodobnie port {0} jest już w użyciu. Spróbuj użyć innej wartości portu.</text>
+		</property>
+		<property>
+			<text lang="en">Info, warnings and errors</text>
+			<text lang="ru">Инфо, предупреждения, ошибки</text>
+			<text lang="uk">Інфо, попередження, помилки</text>
+			<text lang="de">Info, Warnungen und Fehler</text>
+			<text lang="es">Información, advertencias y errores</text>
+			<text lang="fr">Informations, avertissements et erreurs</text>
+			<text lang="pl">Informacje, ostrzeżenia i błędy</text>
+		</property>
+		<property>
+			<text lang="en">Warnings and errors</text>
+			<text lang="ru">Предупреждения, ошибки</text>
+			<text lang="uk">Попередження, помилки</text>
+			<text lang="de">Warnungen und Fehler</text>
+			<text lang="es">Advertencias y errores</text>
+			<text lang="fr">Avertissements et erreurs</text>
+			<text lang="pl">Ostrzeżenia i błędy</text>
+		</property>
+		<property>
+			<text lang="en">Errors only</text>
+			<text lang="ru">Ошибки</text>
+			<text lang="uk">Помилки</text>
+			<text lang="de">Nur Fehler</text>
+			<text lang="es">Solo errores</text>
+			<text lang="fr">Erreurs seulement</text>
+			<text lang="pl">Tylko błędy</text>
+		</property>
+		<property>
+			<text lang="en">Never</text>
+			<text lang="ru">Никогда</text>
+			<text lang="uk">Ніколи</text>
+			<text lang="de">Niemals</text>
+			<text lang="es">Nunca</text>
+			<text lang="fr">Jamais</text>
+			<text lang="pl">Nigdy</text>
+		</property>
+		<property>
+			<text lang="en">Once a week</text>
+			<text lang="ru">Раз в неделю</text>
+			<text lang="uk">Раз на тиждень</text>
+			<text lang="de">Einmal pro Woche</text>
+			<text lang="es">Una vez por semana</text>
+			<text lang="fr">Une fois par semaine</text>
+			<text lang="pl">Raz w tygodniu</text>
+		</property>
+		<property>
+			<text lang="en">Once a month</text>
+			<text lang="ru">Раз в месяц</text>
+			<text lang="uk">Раз на місяць</text>
+			<text lang="de">Einmal pro Monat</text>
+			<text lang="es">Una vez al mes</text>
+			<text lang="fr">Une fois par mois</text>
+			<text lang="pl">Raz w miesiącu</text>
+		</property>
+		<property>
+			<text lang="en">TinyOPDS: update found</text>
+			<text lang="ru">TinyOPDS: обнаружено обновление</text>
+			<text lang="uk">TinyOPDS: знайдено оновлення</text>
+			<text lang="de">TinyOPDS: Update gefunden</text>
+			<text lang="es">TinyOPDS: actualización encontrada</text>
+			<text lang="fr">TinyOPDS: mise à jour trouvée</text>
+			<text lang="pl">TinyOPDS: znaleziono aktualizację</text>
+		</property>
+		<property>
+			<text lang="en">Click here to download update v {0}</text>
+			<text lang="ru">Кликните для загрузки обновления v {0}</text>
+			<text lang="uk">Натисніть тут для завантаження оновлення v {0}</text>
+			<text lang="de">Hier klicken, um Update v {0} herunterzuladen</text>
+			<text lang="es">Haga clic aquí para descargar la actualización v {0}</text>
+			<text lang="fr">Cliquez ici pour télécharger la mise à jour v {0}</text>
+			<text lang="pl">Kliknij tutaj, aby pobrać aktualizację v {0}</text>
+		</property>
+		<property>
+			<text lang="en">New version {0} is available!\nWould you like to download now?</text>
+			<text lang="ru">Новая версия {0} доступна для загрузки.\nЖелаете загрузить сейчас?</text>
+			<text lang="uk">Нова версія {0} доступна для завантаження.\nБажаєте завантажити зараз?</text>
+			<text lang="de">Neue Version {0} ist verfügbar!\nMöchten Sie sie jetzt herunterladen?</text>
+			<text lang="es">¡La nueva versión {0} está disponible!\n¿Le gustaría descargarla ahora?</text>
+			<text lang="fr">La nouvelle version {0} est disponible!\nSouhaitez-vous la télécharger maintenant?</text>
+			<text lang="pl">Nowa wersja {0} jest dostępna!\nCzy chcesz ją teraz pobrać?</text>
+		</property>
+		<property>
+			<text lang="en">OPDS and web root prefixes can not be the same.</text>
+			<text lang="ru">Префиксы OPDS и web не могут быть одинаковыми.</text>
+			<text lang="uk">Префікси OPDS і web не можуть бути однаковими.</text>
+			<text lang="de">OPDS- und Web-Root-Präfixe können nicht identisch sein.</text>
+			<text lang="es">Los prefijos raíz de OPDS y web no pueden ser iguales.</text>
+			<text lang="fr">Les préfixes racine OPDS et web ne peuvent pas être identiques.</text>
+			<text lang="pl">Prefiksy główne OPDS i www nie mogą być takie same.</text>
+		</property>
+		<property>
+			<text lang="en">Error</text>
+			<text lang="ru">Ошибка</text>
+			<text lang="uk">Помилка</text>
+			<text lang="de">Fehler</text>
+			<text lang="es">Error</text>
+			<text lang="fr">Erreur</text>
+			<text lang="pl">Błąd</text>
+		</property>
+		<property>
+			<text lang="en">Warning</text>
+			<text lang="ru">Предупреждение</text>
+			<text lang="uk">Попередження</text>
+			<text lang="de">Warnung</text>
+			<text lang="es">Advertencia</text>
+			<text lang="fr">Avertissement</text>
+			<text lang="pl">Ostrzeżenie</text>
+		</property>
+		<property>
+			<text lang="en">Latin first</text>
+			<text lang="ru">Сначала латинские</text>
+			<text lang="uk">Спочатку латинські</text>
+			<text lang="de">Lateinisch zuerst</text>
+			<text lang="es">Latino primero</text>
+			<text lang="fr">Latin en premier</text>
+			<text lang="pl">Najpierw łacińskie</text>
+		</property>
+		<property>
+			<text lang="en">Cyrillic first</text>
+			<text lang="ru">Сначала кириллица</text>
+			<text lang="uk">Спочатку кириличні</text>
+			<text lang="de">Kyrillisch zuerst</text>
+			<text lang="es">Cirílico primero</text>
+			<text lang="fr">Cyrillique en premier</text>
+			<text lang="pl">Najpierw cyrylica</text>
+		</property>
+		<property>
+			<text lang="en">one week</text>
+			<text lang="ru">неделя</text>
+			<text lang="uk">тиждень</text>
+			<text lang="de">eine Woche</text>
+			<text lang="es">una semana</text>
+			<text lang="fr">une semaine</text>
+			<text lang="pl">jeden tydzień</text>
+		</property>
+		<property>
+			<text lang="en">two weeks</text>
+			<text lang="ru">две недели</text>
+			<text lang="uk">два тижні</text>
+			<text lang="de">zwei Wochen</text>
+			<text lang="es">dos semanas</text>
+			<text lang="fr">deux semaines</text>
+			<text lang="pl">dwa tygodnie</text>
+		</property>
+		<property>
+			<text lang="en">three weeks</text>
+			<text lang="ru">три недели</text>
+			<text lang="uk">три тижні</text>
+			<text lang="de">drei Wochen</text>
+			<text lang="es">tres semanas</text>
+			<text lang="fr">trois semaines</text>
+			<text lang="pl">trzy tygodnie</text>
+		</property>
+		<property>
+			<text lang="en">month</text>
+			<text lang="ru">месяц</text>
+			<text lang="uk">місяць</text>
+			<text lang="de">Monat</text>
+			<text lang="es">mes</text>
+			<text lang="fr">mois</text>
+			<text lang="pl">miesiąc</text>
+		</property>
+		<property>
+			<text lang="en">month and half</text>
+			<text lang="ru">полтора месяца</text>
+			<text lang="uk">півтора місяця</text>
+			<text lang="de">anderthalb Monate</text>
+			<text lang="es">mes y medio</text>
+			<text lang="fr">un mois et demi</text>
+			<text lang="pl">półtora miesiąca</text>
+		</property>
+		<property>
+			<text lang="en">two month</text>
+			<text lang="ru">два месяца</text>
+			<text lang="uk">два місяці</text>
+			<text lang="de">zwei Monate</text>
+			<text lang="es">dos meses</text>
+			<text lang="fr">deux mois</text>
+			<text lang="pl">dwa miesiące</text>
+		</property>
+		<property>
+			<text lang="en">three month</text>
+			<text lang="ru">три месяца</text>
+			<text lang="uk">три місяці</text>
+			<text lang="de">drei Monate</text>
+			<text lang="es">tres meses</text>
+			<text lang="fr">trois mois</text>
+			<text lang="pl">trzy miesiące</text>
+		</property>
+		<property>
+			<text lang="en">New books (by date added)</text>
+			<text lang="ru">Новые книги (по дате добавления)</text>
+			<text lang="uk">Нові книги (за датою додавання)</text>
+			<text lang="de">Neue Bücher (nach Hinzufügungsdatum)</text>
+			<text lang="es">Libros nuevos (por fecha agregada)</text>
+			<text lang="fr">Nouveaux livres (par date d'ajout)</text>
+			<text lang="pl">Nowe książki (według daty dodania)</text>
+		</property>
+		<property>
+			<text lang="en">{0} new books (by date)</text>
+			<text lang="ru">{0} новая книга (по дате)</text>
+			<text lang="uk">{0} нова книга (за датою)</text>
+			<text lang="de">{0} neue Bücher (nach Datum)</text>
+			<text lang="es">{0} libros nuevos (por fecha)</text>
+			<text lang="fr">{0} nouveaux livres (par date)</text>
+			<text lang="pl">{0} nowa książka (według daty)</text>
+		</property>
+		<property>
+			<text lang="en">New books (alphabetically)</text>
+			<text lang="ru">Новые книги (в алфавитном порядке)</text>
+			<text lang="uk">Нові книги (в алфавітному порядку)</text>
+			<text lang="de">Neue Bücher (alphabetisch)</text>
+			<text lang="es">Libros nuevos (alfabéticamente)</text>
+			<text lang="fr">Nouveaux livres (par ordre alphabétique)</text>
+			<text lang="pl">Nowe książki (alfabetycznie)</text>
+		</property>
+		<property>
+			<text lang="en">{0} new books (alphabetically)</text>
+			<text lang="ru">{0} новая книга (по алфавиту)</text>
+			<text lang="uk">{0} нова книга (за алфавітом)</text>
+			<text lang="de">{0} neue Bücher (alphabetisch)</text>
+			<text lang="es">{0} libros nuevos (alfabéticamente)</text>
+			<text lang="fr">{0} nouveaux livres (alphabétique)</text>
+			<text lang="pl">{0} nowa książka (alfabetycznie)</text>
+		</property>
+
+		<!-- Intermediate author catalog translations -->
+		<property>
+			<text lang="en">Books by author {0}</text>
+			<text lang="ru">Книги автора {0}</text>
+			<text lang="uk">Книги автора {0}</text>
+			<text lang="de">Bücher von Autor {0}</text>
+			<text lang="es">Libros del autor {0}</text>
+			<text lang="fr">Livres de l'auteur {0}</text>
+			<text lang="pl">Książki autora {0}</text>
+		</property>
+		<property>
+			<text lang="en">Books by series</text>
+			<text lang="ru">Книги по сериям</text>
+			<text lang="uk">Книги за серіями</text>
+			<text lang="de">Bücher nach Serien</text>
+			<text lang="es">Libros por series</text>
+			<text lang="fr">Livres par séries</text>
+			<text lang="pl">Książki według cykli</text>
+		</property>
+		<property>
+			<text lang="en">{0} series</text>
+			<text lang="ru">{0} серии</text>
+			<text lang="uk">{0} серії</text>
+			<text lang="de">{0} Serien</text>
+			<text lang="es">{0} series</text>
+			<text lang="fr">{0} séries</text>
+			<text lang="pl">{0} cykli</text>
+		</property>
+		<property>
+			<text lang="en">Books without series</text>
+			<text lang="ru">Книги вне серий</text>
+			<text lang="uk">Книги поза серіями</text>
+			<text lang="de">Bücher ohne Serien</text>
+			<text lang="es">Libros sin series</text>
+			<text lang="fr">Livres sans séries</text>
+			<text lang="pl">Książki bez cyklu</text>
+		</property>
+		<property>
+			<text lang="en">Books alphabetically</text>
+			<text lang="ru">Книги по алфавиту</text>
+			<text lang="uk">Книги за алфавітом</text>
+			<text lang="de">Bücher alphabetisch</text>
+			<text lang="es">Libros alfabéticamente</text>
+			<text lang="fr">Livres par ordre alphabétique</text>
+			<text lang="pl">Książki alfabetycznie</text>
+		</property>
+		<property>
+			<text lang="en">Books by creation date</text>
+			<text lang="ru">Книги по дате создания</text>
+			<text lang="uk">Книги за датою створення</text>
+			<text lang="de">Bücher nach Erstellungsdatum</text>
+			<text lang="es">Libros por fecha de creación</text>
+			<text lang="fr">Livres par date de création</text>
+			<text lang="pl">Książki według daty utworzenia</text>
+		</property>
+
+		<property>
+			<text lang="en">{0} books in {1} series</text>
+			<text lang="ru">{0} книга в {1} серия</text>
+			<text lang="uk">{0} книга в {1} серія</text>
+			<text lang="de">{0} Bücher in {1} Serien</text>
+			<text lang="es">{0} libros en {1} series</text>
+			<text lang="fr">{0} livres dans {1} séries</text>
+			<text lang="pl">{0} książka w {1} cykl</text>
+		</property>
+
+		<property>
+			<text lang="en">{0} books in 1 series</text>
+			<text lang="ru">{0} книга в 1 серия</text>
+			<text lang="uk">{0} книга в 1 серія</text>
+			<text lang="de">{0} Bücher in 1 Serie</text>
+			<text lang="es">{0} libros en 1 serie</text>
+			<text lang="fr">{0} livres dans 1 série</text>
+			<text lang="pl">{0} książka w 1 cyklu</text>
+		</property>
+
+		<property>
+			<text lang="en">{0} books without series</text>
+			<text lang="ru">{0} книг вне серий</text>
+			<text lang="uk">{0} книг поза серіями</text>
+			<text lang="de">{0} Bücher ohne Serien</text>
+			<text lang="es">{0} libros sin series</text>
+			<text lang="fr">{0} livres sans séries</text>
+			<text lang="pl">{0} książek bez cyklu</text>
+		</property>
+		<property>
+			<text lang="en">{0} books (alphabetically)</text>
+			<text lang="ru">{0} книг (в алфавитном порядке)</text>
+			<text lang="uk">{0} книг (в алфавітному порядку)</text>
+			<text lang="de">{0} Bücher (alphabetisch)</text>
+			<text lang="es">{0} libros (alfabéticamente)</text>
+			<text lang="fr">{0} livres (par ordre alphabétique)</text>
+			<text lang="pl">{0} książek (alfabetycznie)</text>
+		</property>
+		<property>
+			<text lang="en">{0} books (by creation date)</text>
+			<text lang="ru">{0} книг (по дате создания)</text>
+			<text lang="uk">{0} книг (за датою створення)</text>
+			<text lang="de">{0} Bücher (nach Erstellungsdatum)</text>
+			<text lang="es">{0} libros (por fecha de creación)</text>
+			<text lang="fr">{0} livres (par date de création)</text>
+			<text lang="pl">{0} książek (według daty utworzenia)</text>
+		</property>
+		<property>
+			<text lang="en">{0} books in series</text>
+			<text lang="ru">{0} книг в серии</text>
+			<text lang="uk">{0} книг у серії</text>
+			<text lang="de">{0} Bücher in Serie</text>
+			<text lang="es">{0} libros en serie</text>
+			<text lang="fr">{0} livres en série</text>
+			<text lang="pl">{0} książek w cyklu</text>
+		</property>
+		<property>
+			<text lang="en">Books by series - {0}</text>
+			<text lang="ru">Книги по сериям - {0}</text>
+			<text lang="uk">Книги за серіями - {0}</text>
+			<text lang="de">Bücher nach Serien - {0}</text>
+			<text lang="es">Libros por series - {0}</text>
+			<text lang="fr">Livres par séries - {0}</text>
+			<text lang="pl">Książki według cykli - {0}</text>
+		</property>
+		<property>
+			<text lang="en">Books in series: </text>
+			<text lang="ru">Книги из серии: </text>
+			<text lang="uk">Книги з серії: </text>
+			<text lang="de">Bücher aus der Reihe: </text>
+			<text lang="es">Libros de la serie: </text>
+			<text lang="fr">Livres de la série : </text>
+			<text lang="pl">Książki w cyklu: </text>
+		</property>
+		<property>
+			<text lang="en">date</text>
+			<text lang="ru">дате</text>
+			<text lang="uk">даті</text>
+			<text lang="de">Datum</text>
+			<text lang="es">fecha</text>
+			<text lang="fr">date</text>
+			<text lang="pl">daty</text>
+		</property>
+		<property>
+			<text lang="en">titles</text>
+			<text lang="ru">названиям</text>
+			<text lang="uk">назвам</text>
+			<text lang="de">Titeln</text>
+			<text lang="es">títulos</text>
+			<text lang="fr">titres</text>
+			<text lang="pl">tytułów</text>
+		</property>
+		<property>
+			<text lang="en">New books sorted by {0}</text>
+			<text lang="ru">Новые книги, отсортированные по {0}</text>
+			<text lang="uk">Нові книги, відсортовані за {0}</text>
+			<text lang="de">Neue Bücher sortiert nach {0}</text>
+			<text lang="es">Libros nuevos ordenados por {0}</text>
+			<text lang="fr">Nouveaux livres triés par {0}</text>
+			<text lang="pl">Nowe książki posortowane według {0}</text>
+		</property>
+		<property>
+			<text lang="en">Search results</text>
+			<text lang="ru">Результаты поиска</text>
+			<text lang="uk">Результати пошуку</text>
+			<text lang="de">Suchergebnisse</text>
+			<text lang="es">Resultados de búsqueda</text>
+			<text lang="fr">Résultats de recherche</text>
+			<text lang="pl">Wyniki wyszukiwania</text>
+		</property>
+		<property>
+			<text lang="en">Download</text>
+			<text lang="ru">Скачать</text>
+			<text lang="uk">Завантажити</text>
+			<text lang="de">Herunterladen</text>
+			<text lang="es">Descargar</text>
+			<text lang="fr">Télécharger</text>
+			<text lang="pl">Pobierz</text>
+		</property>
+		<property>
+			<text lang="en">Download EPUB</text>
+			<text lang="ru">Скачать EPUB</text>
+			<text lang="uk">Завантажити EPUB</text>
+			<text lang="de">EPUB herunterladen</text>
+			<text lang="es">Descargar EPUB</text>
+			<text lang="fr">Télécharger EPUB</text>
+			<text lang="pl">Pobierz EPUB</text>
+		</property>
+		<property>
+			<text lang="en">Search authors or books...</text>
+			<text lang="ru">Поиск авторов или книг...</text>
+			<text lang="uk">Пошук авторів або книг...</text>
+			<text lang="de">Autoren oder Bücher suchen...</text>
+			<text lang="es">Buscar autores o libros...</text>
+			<text lang="fr">Rechercher des auteurs ou des livres...</text>
+			<text lang="pl">Szukaj autorów lub książek...</text>
+		</property>
+		<property>
+			<text lang="en">Search</text>
+			<text lang="ru">Поиск</text>
+			<text lang="uk">Пошук</text>
+			<text lang="de">Suchen</text>
+			<text lang="es">Buscar</text>
+			<text lang="fr">Rechercher</text>
+			<text lang="pl">Szukaj</text>
+		</property>
+		<property>
+			<text lang="en">Page</text>
+			<text lang="ru">Страница</text>
+			<text lang="uk">Сторінка</text>
+			<text lang="de">Seite</text>
+			<text lang="es">Page</text>
+			<text lang="fr">Página</text>
+			<text lang="pl">Strona</text>
+		</property>
+
+		<property>
+			<text lang="en">Table of Contents</text>
+			<text lang="ru">Оглавление</text>
+			<text lang="uk">Зміст</text>
+			<text lang="de">Inhaltsverzeichnis</text>
+			<text lang="es">Tabla de contenidos</text>
+			<text lang="fr">Table des matières</text>
+			<text lang="pl">Spis treści</text>
+		</property>
+		<property>
+			<text lang="en">Decrease Font</text>
+			<text lang="ru">Уменьшить шрифт</text>
+			<text lang="uk">Зменшити шрифт</text>
+			<text lang="de">Schrift verkleinern</text>
+			<text lang="es">Reducir fuente</text>
+			<text lang="fr">Réduire la police</text>
+			<text lang="pl">Zmniejsz font</text>
+		</property>
+		<property>
+			<text lang="en">Increase Font</text>
+			<text lang="ru">Увеличить шрифт</text>
+			<text lang="uk">Збільшити шрифт</text>
+			<text lang="de">Schrift vergrößern</text>
+			<text lang="es">Aumentar fuente</text>
+			<text lang="fr">Augmenter la police</text>
+			<text lang="pl">Powiększ font</text>
+		</property>
+		<property>
+			<text lang="en">Change Font</text>
+			<text lang="ru">Изменить шрифт</text>
+			<text lang="uk">Змінити шрифт</text>
+			<text lang="de">Schriftart ändern</text>
+			<text lang="es">Cambiar fuente</text>
+			<text lang="fr">Changer la police</text>
+			<text lang="pl">Zmień font</text>
+		</property>
+		<property>
+			<text lang="en">Change Theme</text>
+			<text lang="ru">Изменить тему</text>
+			<text lang="uk">Змінити тему</text>
+			<text lang="de">Thema ändern</text>
+			<text lang="es">Cambiar tema</text>
+			<text lang="fr">Changer le thème</text>
+			<text lang="pl">Zmień motyw</text>
+		</property>
+		<property>
+			<text lang="en">Decrease Margins</text>
+			<text lang="ru">Уменьшить поля</text>
+			<text lang="uk">Зменшити поля</text>
+			<text lang="de">Ränder verkleinern</text>
+			<text lang="es">Reducir márgenes</text>
+			<text lang="fr">Réduire les marges</text>
+			<text lang="pl">Zmniejsz marginesy</text>
+		</property>
+		<property>
+			<text lang="en">Increase Margins</text>
+			<text lang="ru">Увеличить поля</text>
+			<text lang="uk">Збільшити поля</text>
+			<text lang="de">Ränder vergrößern</text>
+			<text lang="es">Aumentar márgenes</text>
+			<text lang="fr">Augmenter les marges</text>
+			<text lang="pl">Zwiększ marginesy</text>
+		</property>
+		<property>
+			<text lang="en">Standard Width</text>
+			<text lang="ru">Стандартная ширина</text>
+			<text lang="uk">Стандартна ширина</text>
+			<text lang="de">Standardbreite</text>
+			<text lang="es">Ancho estándar</text>
+			<text lang="fr">Largeur standard</text>
+			<text lang="pl">Standardowa szerokość</text>
+		</property>
+		<property>
+			<text lang="en">Full Width</text>
+			<text lang="ru">Полная ширина</text>
+			<text lang="uk">Повна ширина</text>
+			<text lang="de">Volle Breite</text>
+			<text lang="es">Ancho completo</text>
+			<text lang="fr">Pleine largeur</text>
+			<text lang="pl">Pełna szerokość</text>
+		</property>
+		<property>
+			<text lang="en">Fullscreen</text>
+			<text lang="ru">Полный экран</text>
+			<text lang="uk">Повний екран</text>
+			<text lang="de">Vollbild</text>
+			<text lang="es">Pantalla completa</text>
+			<text lang="fr">Plein écran</text>
+			<text lang="pl">Pełny ekran</text>
+		</property>
+		<property>
+			<text lang="en">Loading...</text>
+			<text lang="ru">Загрузка...</text>
+			<text lang="uk">Завантаження...</text>
+			<text lang="de">Laden...</text>
+			<text lang="es">Cargando...</text>
+			<text lang="fr">Chargement...</text>
+			<text lang="pl">Wczytywanie...</text>
+		</property>
+		<property>
+			<text lang="en">Error loading file</text>
+			<text lang="ru">Ошибка загрузки файла</text>
+			<text lang="uk">Помилка завантаження файлу</text>
+			<text lang="de">Fehler beim Laden der Datei</text>
+			<text lang="es">Error al cargar el archivo</text>
+			<text lang="fr">Erreur de chargement du fichier</text>
+			<text lang="pl">Błąd wczytywania pliku</text>
+		</property>
+		<property>
+			<text lang="en">Untitled</text>
+			<text lang="ru">Без названия</text>
+			<text lang="uk">Без назви</text>
+			<text lang="de">Ohne Titel</text>
+			<text lang="es">Sin título</text>
+			<text lang="fr">Sans titre</text>
+			<text lang="pl">Bez tytułu</text>
+		</property>
+		<property>
+			<text lang="en">Unknown Author</text>
+			<text lang="ru">Неизвестный автор</text>
+			<text lang="uk">Невідомий автор</text>
+			<text lang="de">Unbekannter Autor</text>
+			<text lang="es">Autor desconocido</text>
+			<text lang="fr">Auteur inconnu</text>
+			<text lang="pl">Nieznany autor</text>
+		</property>
+		<property>
+			<text lang="en">No chapters available</text>
+			<text lang="ru">Главы отсутствуют</text>
+			<text lang="uk">Розділи відсутні</text>
+			<text lang="de">Keine Kapitel verfügbar</text>
+			<text lang="es">No hay capítulos disponibles</text>
+			<text lang="fr">Aucun chapitre disponible</text>
+			<text lang="pl">Brak rozdziałów</text>
+		</property>
+
+		<!-- OPDS Structure -->
+		<property name="Root">
+			<text lang="en">Root</text>
+			<text lang="ru">Корень</text>
+			<text lang="uk">Корінь</text>
+			<text lang="de">Stamm</text>
+			<text lang="es">Raíz</text>
+			<text lang="fr">Racine</text>
+			<text lang="pl">Katalog główny</text>
+		</property>
+		<property name="New Books">
+			<text lang="en">New Books</text>
+			<text lang="ru">Новые книги</text>
+			<text lang="uk">Нові книги</text>
+			<text lang="de">Neue Bücher</text>
+			<text lang="es">Libros nuevos</text>
+			<text lang="fr">Nouveaux livres</text>
+			<text lang="pl">Nowe książki</text>
+		</property>
+		<property name="New Books (by date)">
+			<text lang="en">New Books (by date)</text>
+			<text lang="ru">Новые книги (по дате)</text>
+			<text lang="uk">Нові книги (за датою)</text>
+			<text lang="de">Neue Bücher (nach Datum)</text>
+			<text lang="es">Libros nuevos (por fecha)</text>
+			<text lang="fr">Nouveaux livres (par date)</text>
+			<text lang="pl">Nowe książki (według daty)</text>
+		</property>
+		<property name="New Books (alphabetically)">
+			<text lang="en">New Books (alphabetically)</text>
+			<text lang="ru">Новые книги (по алфавиту)</text>
+			<text lang="uk">Нові книги (за алфавітом)</text>
+			<text lang="de">Neue Bücher (alphabetisch)</text>
+			<text lang="es">Libros nuevos (alfabéticamente)</text>
+			<text lang="fr">Nouveaux livres (alphabétique)</text>
+			<text lang="pl">Nowe książki (alfabetycznie)</text>
+		</property>
+		<property name="By Authors">
+			<text lang="en">By Authors</text>
+			<text lang="ru">По авторам</text>
+			<text lang="uk">За авторами</text>
+			<text lang="de">Nach Autoren</text>
+			<text lang="es">Por autores</text>
+			<text lang="fr">Par auteurs</text>
+			<text lang="pl">Według autorów</text>
+		</property>
+		<property name="Author's books">
+			<text lang="en">Author's books</text>
+			<text lang="ru">Книги автора</text>
+			<text lang="uk">Книги автора</text>
+			<text lang="de">Bücher des Autors</text>
+			<text lang="es">Libros del autor</text>
+			<text lang="fr">Livres de l'auteur</text>
+			<text lang="pl">Książki autora</text>
+		</property>
+		<property name="Books by Series">
+			<text lang="en">Books by Series</text>
+			<text lang="ru">Книги по сериям</text>
+			<text lang="uk">Книги за серіями</text>
+			<text lang="de">Bücher nach Serien</text>
+			<text lang="es">Libros por series</text>
+			<text lang="fr">Livres par séries</text>
+			<text lang="pl">Książki według cykli</text>
+		</property>
+		<property name="Books without Series">
+			<text lang="en">Books without Series</text>
+			<text lang="ru">Книги без серий</text>
+			<text lang="uk">Книги без серій</text>
+			<text lang="de">Bücher ohne Serie</text>
+			<text lang="es">Libros sin serie</text>
+			<text lang="fr">Livres sans série</text>
+			<text lang="pl">Książki bez cyklu</text>
+		</property>
+		<property name="Books Alphabetically">
+			<text lang="en">Books Alphabetically</text>
+			<text lang="ru">Книги по алфавиту</text>
+			<text lang="uk">Книги за алфавітом</text>
+			<text lang="de">Bücher alphabetisch</text>
+			<text lang="es">Libros alfabéticamente</text>
+			<text lang="fr">Livres alphabétique</text>
+			<text lang="pl">Książki alfabetycznie</text>
+		</property>
+		<property name="Books by Date">
+			<text lang="en">Books by Date</text>
+			<text lang="ru">Книги по дате</text>
+			<text lang="uk">Книги за датою</text>
+			<text lang="de">Bücher nach Datum</text>
+			<text lang="es">Libros por fecha</text>
+			<text lang="fr">Livres par date</text>
+			<text lang="pl">Książki według daty</text>
+		</property>
+		<property name="By Series">
+			<text lang="en">By Series</text>
+			<text lang="ru">По сериям</text>
+			<text lang="uk">За серіями</text>
+			<text lang="de">Nach Serien</text>
+			<text lang="es">Por series</text>
+			<text lang="fr">Par séries</text>
+			<text lang="pl">Według cykli</text>
+		</property>
+		<property name="By Genres">
+			<text lang="en">By Genres</text>
+			<text lang="ru">По жанрам</text>
+			<text lang="uk">За жанрами</text>
+			<text lang="de">Nach Genres</text>
+			<text lang="es">Por géneros</text>
+			<text lang="fr">Par genres</text>
+			<text lang="pl">Według gatunków</text>
+		</property>
+
+		<!-- Credentials Grid -->
+		<property name="User">
+			<text lang="en">User</text>
+			<text lang="ru">Пользователь</text>
+			<text lang="uk">Користувач</text>
+			<text lang="de">Benutzer</text>
+			<text lang="es">Usuario</text>
+			<text lang="fr">Utilisateur</text>
+			<text lang="pl">Użytkownik</text>
+		</property>
+		<property name="Password">
+			<text lang="en">Password</text>
+			<text lang="ru">Пароль</text>
+			<text lang="uk">Пароль</text>
+			<text lang="de">Passwort</text>
+			<text lang="es">Contraseña</text>
+			<text lang="fr">Mot de passe</text>
+			<text lang="pl">Hasło</text>
+		</property>
+		<property form="MainForm" ctrl="tabPageSecurity">
+			<text lang="en">Security</text>
+			<text lang="ru">Безопасность</text>
+			<text lang="uk">Безпека</text>
+			<text lang="de">Sicherheit</text>
+			<text lang="es">Seguridad</text>
+			<text lang="fr">Sécurité</text>
+			<text lang="pl">Bezpieczeństwo</text>
+		</property>
+		<property form="MainForm" ctrl="firewallEnabled">
+			<text lang="en">Firewall: block IP from blacklist</text>
+			<text lang="ru">Firewall: блокировать IP из чёрного списка</text>
+			<text lang="uk">Firewall: блокувати IP із чорного списку</text>
+			<text lang="de">Firewall: IPs aus Sperrliste blockieren</text>
+			<text lang="es">Firewall: bloquear IP de la lista negra</text>
+			<text lang="fr">Pare-feu : bloquer les IP de la liste noire</text>
+			<text lang="pl">Zapora: blokuj IP z czarnej listy</text>
+		</property>
+		<property form="MainForm" ctrl="openBlacklistButton">
+			<text lang="en">Open blacklist</text>
+			<text lang="ru">Открыть список</text>
+			<text lang="uk">Відкрити список</text>
+			<text lang="de">Sperrliste öffnen</text>
+			<text lang="es">Abrir lista negra</text>
+			<text lang="fr">Ouvrir la liste noire</text>
+			<text lang="pl">Otwórz czarną listę</text>
+		</property>
+		<property form="MainForm" ctrl="openBlacklistSecurityButton">
+			<text lang="en">Open blacklist file</text>
+			<text lang="ru">Открыть список</text>
+			<text lang="uk">Відкрити список</text>
+			<text lang="de">Sperrliste öffnen</text>
+			<text lang="es">Abrir lista negra</text>
+			<text lang="fr">Ouvrir la liste noire</text>
+			<text lang="pl">Otwórz czarną listę</text>
+		</property>
+		<property form="MainForm" ctrl="labelFirewallBlocked">
+			<text lang="en">Firewall blocked:</text>
+			<text lang="ru">Заблокировано Firewall:</text>
+			<text lang="uk">Заблоковано Firewall:</text>
+			<text lang="de">Von Firewall blockiert:</text>
+			<text lang="es">Bloqueados por Firewall:</text>
+			<text lang="fr">Bloqués par le pare-feu :</text>
+			<text lang="pl">Zablokowano przez zaporę:</text>
+		</property>
+		<property form="MainForm" ctrl="loadBlacklistButton">
+			<text lang="en">Load list from file...</text>
+			<text lang="ru">Загрузить список из файла...</text>
+			<text lang="uk">Завантажити список з файлу...</text>
+			<text lang="de">Liste aus Datei laden...</text>
+			<text lang="es">Cargar lista desde archivo...</text>
+			<text lang="fr">Charger la liste depuis un fichier...</text>
+			<text lang="pl">Wczytaj listę z pliku...</text>
+		</property>
+		<property form="MainForm" ctrl="firewallInputLabel">
+			<text lang="en">Add IP addresses to block (one per line; non-digit/dot separators for IPv4 are ignored):</text>
+			<text lang="ru">Добавить IP-адреса для блокировки (в столбик; лишние разделители для IPv4 игнорируются):</text>
+			<text lang="uk">Додати IP-адреси для блокування (у стовпчик; зайві роздільники для IPv4 ігноруються):</text>
+			<text lang="de">Zu blockierende IP-Adressen hinzufügen (eine pro Zeile; andere Trennzeichen für IPv4 werden ignoriert):</text>
+			<text lang="es">Agregar direcciones IP para bloquear (una por línea; se ignoran los separadores para IPv4):</text>
+			<text lang="fr">Ajouter des adresses IP à bloquer (une par ligne ; les séparateurs IPv4 sont ignorés) :</text>
+			<text lang="pl">Dodaj adresy IP do zablokowania (jeden w wierszu; separatory dla IPv4 są ignorowane):</text>
+		</property>
+		<property form="MainForm" ctrl="addBlockedIpsButton">
+			<text lang="en">Add to blacklist</text>
+			<text lang="ru">Добавить в чёрный список</text>
+			<text lang="uk">Додати до чорного списку</text>
+			<text lang="de">Zur Sperrliste hinzufügen</text>
+			<text lang="es">Agregar a la lista negra</text>
+			<text lang="fr">Ajouter à la liste noire</text>
+			<text lang="pl">Dodaj do czarnej listy</text>
+		</property>
+		<property name="FirewallStatus">
+			<text lang="en">Firewall: {0} | Rules: {1} | Blocked: {2} | File: {3}</text>
+			<text lang="ru">Firewall: {0} | Правил: {1} | Заблокировано: {2} | Файл: {3}</text>
+			<text lang="uk">Firewall: {0} | Правил: {1} | Заблоковано: {2} | Файл: {3}</text>
+			<text lang="de">Firewall: {0} | Regeln: {1} | Blockiert: {2} | Datei: {3}</text>
+			<text lang="es">Firewall: {0} | Reglas: {1} | Bloqueados: {2} | Archivo: {3}</text>
+			<text lang="fr">Pare-feu : {0} | Règles : {1} | Bloqués : {2} | Fichier : {3}</text>
+			<text lang="pl">Zapora: {0} | Reguły: {1} | Zablokowano: {2} | Plik: {3}</text>
+		</property>
+		<property name="FirewallEnabledState">
+			<text lang="en">enabled</text>
+			<text lang="ru">включён</text>
+			<text lang="uk">увімкнено</text>
+			<text lang="de">aktiviert</text>
+			<text lang="es">activado</text>
+			<text lang="fr">activé</text>
+			<text lang="pl">włączona</text>
+		</property>
+		<property name="FirewallDisabledState">
+			<text lang="en">disabled</text>
+			<text lang="ru">выключен</text>
+			<text lang="uk">вимкнено</text>
+			<text lang="de">deaktiviert</text>
+			<text lang="es">desactivado</text>
+			<text lang="fr">désactivé</text>
+			<text lang="pl">wyłączona</text>
+		</property>
+		<property name="FirewallImportSummary">
+			<text lang="en">Added: {0}, duplicates: {1}, skipped: {2}</text>
+			<text lang="ru">Добавлено: {0}, дубликатов: {1}, пропущено: {2}</text>
+			<text lang="uk">Додано: {0}, дублікатів: {1}, пропущено: {2}</text>
+			<text lang="de">Hinzugefügt: {0}, Duplikate: {1}, übersprungen: {2}</text>
+			<text lang="es">Agregados: {0}, duplicados: {1}, omitidos: {2}</text>
+			<text lang="fr">Ajoutés : {0}, doublons : {1}, ignorés : {2}</text>
+			<text lang="pl">Dodano: {0}, duplikaty: {1}, pominięto: {2}</text>
+		</property>
+		<property form="MainForm" ctrl="groupBoxHttps">
+			<text lang="en">HTTPS / SSL</text>
+			<text lang="ru">HTTPS / SSL</text>
+		</property>
+		<property form="MainForm" ctrl="httpsEnabled">
+			<text lang="en">Enable HTTPS</text>
+			<text lang="ru">Включить HTTPS</text>
+		</property>
+		<property form="MainForm" ctrl="httpsToggleButton">
+			<text lang="en">Start HTTPS</text>
+			<text lang="ru">Запустить HTTPS</text>
+		</property>
+		<property form="MainForm" ctrl="labelHttpsDomain">
+			<text lang="en">Domain:</text>
+			<text lang="ru">Домен:</text>
+		</property>
+		<property form="MainForm" ctrl="labelHttpsExtIp">
+			<text lang="en">External IP:</text>
+			<text lang="ru">Внешний IP:</text>
+		</property>
+		<property form="MainForm" ctrl="labelHttpsIntIp">
+			<text lang="en">Internal IP:</text>
+			<text lang="ru">Внутренний IP:</text>
+		</property>
+		<property form="MainForm" ctrl="labelHttpsPorts">
+			<text lang="en">HTTPS port (ext / int):</text>
+			<text lang="ru">Порт HTTPS (внеш. / внут.):</text>
+		</property>
+		<property form="MainForm" ctrl="labelAcmePorts">
+			<text lang="en">HTTP ACME port (ext / int):</text>
+			<text lang="ru">Порт HTTP ACME (внеш. / внут.):</text>
+		</property>
+		<property form="MainForm" ctrl="labelAcmeEmail">
+			<text lang="en">Email:</text>
+			<text lang="ru">Email:</text>
+		</property>
+		<property form="MainForm" ctrl="httpsUseStaging">
+			<text lang="en">Staging (test)</text>
+			<text lang="ru">Тестовый контур (Staging)</text>
+		</property>
+		<property form="MainForm" ctrl="issueCertButton">
+			<text lang="en">Issue / Renew certificate</text>
+			<text lang="ru">Выпустить / обновить сертификат</text>
+		</property>
+		<property form="MainForm" ctrl="labelManualPfx">
+			<text lang="en">PFX file:</text>
+			<text lang="ru">Файл .pfx:</text>
+		</property>
+		<property form="MainForm" ctrl="labelManualPfxPwd">
+			<text lang="en">Password:</text>
+			<text lang="ru">Пароль:</text>
+		</property>
+		<property form="MainForm" ctrl="openCaddyfileButton">
+			<text lang="en">Open Caddyfile</text>
+			<text lang="ru">Открыть Caddyfile</text>
+		</property>
+		<property form="MainForm" ctrl="caddyDownloadLink">
+			<text lang="en">Download Caddy (GitHub)</text>
+			<text lang="ru">Скачать Caddy (GitHub)</text>
+		</property>
+		<property form="MainForm" ctrl="httpsSniNoteLabel">
+			<text lang="en">Note: .NET 4.8 SslStream uses a single certificate (SNI for multiple domains is not supported).</text>
+			<text lang="ru">Примечание: .NET 4.8 SslStream использует один сертификат (SNI для нескольких доменов не поддерживается).</text>
+		</property>
+		<property form="MainForm" ctrl="groupBoxFirewall">
+			<text lang="en">Firewall (IP Blacklist)</text>
+			<text lang="ru">Firewall (чёрный список IP)</text>
+		</property>
+		<property name="AppVersionBeta">
+			<text lang="en">version {0}.{1}.{2} beta (Streenger Edition)</text>
+			<text lang="ru">версия {0}.{1}.{2} beta (Streenger Edition)</text>
+		</property>
+		<property name="HttpsModeBuiltin">
+			<text lang="en">Built-in HTTPS (Let's Encrypt)</text>
+			<text lang="ru">Встроенный HTTPS (Let's Encrypt)</text>
+		</property>
+		<property name="HttpsModeManualPfx">
+			<text lang="en">Manual .pfx certificate</text>
+			<text lang="ru">Свой .pfx сертификат</text>
+		</property>
+		<property name="HttpsModeExternalCaddy">
+			<text lang="en">External Caddy</text>
+			<text lang="ru">Внешний Caddy</text>
+		</property>
+		<property name="HttpsDisabledState">
+			<text lang="en">HTTPS: disabled</text>
+			<text lang="ru">HTTPS: отключён</text>
+		</property>
+		<property name="HttpsIssuingState">
+			<text lang="en">HTTPS: issuing certificate...</text>
+			<text lang="ru">HTTPS: выпуск сертификата...</text>
+		</property>
+		<property name="HttpsRunningBuiltin">
+			<text lang="en">HTTPS: running (built-in TLS)</text>
+			<text lang="ru">HTTPS: запущен (встроенный TLS)</text>
+		</property>
+		<property name="HttpsRunningState">
+			<text lang="en">HTTPS: running (Caddy)</text>
+			<text lang="ru">HTTPS: запущен (Caddy)</text>
+		</property>
+		<property name="HttpsStoppedState">
+			<text lang="en">HTTPS: stopped</text>
+			<text lang="ru">HTTPS: остановлен</text>
+		</property>
+		<property name="HttpsErrorState">
+			<text lang="en">HTTPS: error ({0})</text>
+			<text lang="ru">HTTPS: ошибка ({0})</text>
+		</property>
+		<property name="StopHttpsButton">
+			<text lang="en">Stop HTTPS</text>
+			<text lang="ru">Остановить HTTPS</text>
+		</property>
+		<property name="CertManagedByCaddy">
+			<text lang="en">Certificate: managed by Caddy</text>
+			<text lang="ru">Сертификат: управляется Caddy</text>
+		</property>
+		<property name="CertNone">
+			<text lang="en">Certificate: none</text>
+			<text lang="ru">Сертификат: отсутствует</text>
+		</property>
+		<property name="CertActiveInfo">
+			<text lang="en">Certificate: {0} | Valid until: {1:yyyy-MM-dd}</text>
+			<text lang="ru">Сертификат: {0} | Действует до: {1:yyyy-MM-dd}</text>
+		</property>
+		<property name="CertStoredInfo">
+			<text lang="en">Certificate ({0}): {1} | Valid until: {2:yyyy-MM-dd}</text>
+			<text lang="ru">Сертификат ({0}): {1} | Действует до: {2:yyyy-MM-dd}</text>
+		</property>
+		<property name="CertIssuedDialog">
+			<text lang="en">Certificate issued for {0} ({1}).</text>
+			<text lang="ru">Сертификат выпущен для {0} ({1}).</text>
+		</property>
+		<property name="NoValidCertYet">
+			<text lang="en">No valid certificate yet. Click 'Issue / Renew certificate'.</text>
+			<text lang="ru">Действующий сертификат ещё не получен. Нажмите «Выпустить / обновить сертификат».</text>
+		</property>
+		<property name="HttpsDisabledReminder">
+			<text lang="en">HTTPS is disabled. Standard HTTP works on port {0} (with optional UPnP forwarding on the Server tab).</text>
+			<text lang="ru">HTTPS отключён. Работает обычный HTTP на порту {0} (с опциональным пробросом UPnP на вкладке «Сервер»).</text>
+		</property>
+		<property name="ManualPfxReminder">
+			<text lang="en">Router port forwarding (NAT) to {0}:
+1) TCP {1} -&gt; {0}:{2} (HTTPS traffic)
+Port 80 is not required in manual .pfx mode. DNS: A-record {3} -&gt; {4}.</text>
+			<text lang="ru">Откройте и пробросьте порт на роутере (NAT) на {0}:
+1) TCP {1} -&gt; {0}:{2} (HTTPS-трафик)
+Порт 80 для своего .pfx не требуется. DNS: направьте A-запись {3} на {4}.</text>
+		</property>
+		<property name="RouterPortForwardingReminder">
+			<text lang="en">Router port forwarding (NAT) to {0}:
+1) TCP {1} -&gt; {0}:{2} (HTTPS traffic)
+2) TCP {3} -&gt; {0}:{4} (HTTP ACME for automatic SSL certificate)
+DNS: point A-record for {5} to {6}.</text>
+			<text lang="ru">Откройте и пробросьте порты на роутере (NAT) на {0}:
+1) TCP {1} -&gt; {0}:{2} (HTTPS-трафик)
+2) TCP {3} -&gt; {0}:{4} (HTTP ACME для получения/продления SSL-сертификата)
+DNS: направьте A-запись домена {5} на {6}.</text>
+		</property>
+		
+		<property form="MainForm" ctrl="normalizeLibraryCheck">
+			<text lang="en">Normalization</text>
+			<text lang="ru">Нормализация</text>
+			<text lang="uk">Нормалізація</text>
+			<text lang="de">Normalisierung</text>
+			<text lang="es">Normalización</text>
+			<text lang="fr">Normalisation</text>
+			<text lang="pl">Normalizacja</text>
+		</property>
+	</properties>
+</root>

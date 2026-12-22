@@ -1,0 +1,446 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <!-- ============== PROJECT CONFIGURATION ============== -->
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{5A92FA9B-B91C-48F4-9488-77103868D226}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TinyOPDSCLI</RootNamespace>
+    <AssemblyName>FCopdsCLI</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationIcon>TinyOPDS.ico</ApplicationIcon>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <!-- ============== DEBUG CONFIGURATION ============== -->
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;CONSOLE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <!-- ============== RELEASE CONFIGURATION ============== -->
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE;CONSOLE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <!-- ============== REFERENCES ============== -->
+  <ItemGroup>
+    <!-- System References -->
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <!-- NuGet Package References -->
+    <!-- Local Library Reference -->
+    <Reference Include="Certes">
+      <HintPath>..\FCopds\Libs\Certes.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\FCopds\Libs\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto">
+      <HintPath>..\FCopds\Libs\BouncyCastle.Crypto.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="SharpCompress">
+      <HintPath>..\FCopds\Libs\SharpCompress.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <!-- ============== CLI SPECIFIC FILES ============== -->
+  <ItemGroup>
+    <Compile Include="..\FCopds\Converters\FB2MobiConverter.cs">
+      <Link>Converters\FB2MobiConverter.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Converters\MobiHelper.cs">
+      <Link>Converters\MobiHelper.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Converters\MobiNcxBuilder.cs">
+      <Link>Converters\MobiNcxBuilder.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\Fb2Repair.cs">
+      <Link>Fb2Repair.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\Fb2Sanitizer.cs">
+      <Link>Fb2Sanitizer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\LibraryMeta.cs">
+      <Link>LibraryMeta.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\LibraryNormalizer.cs">
+      <Link>LibraryNormalizer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\Pluralizer.cs">
+      <Link>Misc\Pluralizer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\NormalizationCollector.cs">
+      <Link>NormalizationCollector.cs</Link>
+    </Compile>
+    <Compile Include="Program.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <!-- Service Installers -->
+    <Compile Include="ServiceInstaller\LinuxServiceInstaller.cs" />
+    <Compile Include="ServiceInstaller\MacServiceInstaller.cs" />
+    <Compile Include="ServiceInstaller\ServiceInstallerBase.cs" />
+    <Compile Include="ServiceInstaller\WindowsServiceInstaller.cs" />
+  </ItemGroup>
+  <!-- ============== LINKED SOURCE FILES FROM TINYOPDS ============== -->
+  <ItemGroup>
+    <!-- Data Layer -->
+    <Compile Include="..\FCopds\Data\AuthorSearchMethod.cs">
+      <Link>Data\AuthorSearchMethod.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\Book.cs">
+      <Link>Data\Book.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\UserModels.cs">
+      <Link>Data\UserModels.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\UserRepository.cs">
+      <Link>Data\UserRepository.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\BookRepository.cs">
+      <Link>Data\BookRepository.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\CoverImage.cs">
+      <Link>Data\CoverImage.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\DatabaseManager.cs">
+      <Link>Data\DatabaseManager.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\DatabaseSchema.cs">
+      <Link>Data\DatabaseSchema.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\DuplicateDetector.cs">
+      <Link>Data\DuplicateDetector.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\Genre.cs">
+      <Link>Data\Genre.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\ImagesCache.cs">
+      <Link>Data\ImagesCache.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\Library.cs">
+      <Link>Data\Library.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Data\SqliteConnectionFactory.cs">
+      <Link>Data\SqliteConnectionFactory.cs</Link>
+    </Compile>
+    <!-- OPDS Catalogs -->
+    <Compile Include="..\FCopds\OPDS\AuthorBooksCatalog.cs">
+      <Link>OPDS\AuthorBooksCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\AuthorDetailsCatalog.cs">
+      <Link>OPDS\AuthorDetailsCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\AuthorsCatalog.cs">
+      <Link>OPDS\AuthorsCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\BooksCatalog.cs">
+      <Link>OPDS\BooksCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\DownloadCatalog.cs">
+      <Link>OPDS\DownloadCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\GenresCatalog.cs">
+      <Link>OPDS\GenresCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\Links.cs">
+      <Link>OPDS\Links.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\Namespaces.cs">
+      <Link>OPDS\Namespaces.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\NewBooksCatalog.cs">
+      <Link>OPDS\NewBooksCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\OpenSearch.cs">
+      <Link>OPDS\OpenSearch.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\RootCatalog.cs">
+      <Link>OPDS\RootCatalog.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\OPDS\SequencesCatalog.cs">
+      <Link>OPDS\SequencesCatalog.cs</Link>
+    </Compile>
+    <!-- Server Components -->
+    <Compile Include="..\FCopds\Server\HttpServer.cs">
+      <Link>Server\HttpServer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\IpFirewall.cs">
+      <Link>Server\IpFirewall.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\IpReputationChecker.cs">
+      <Link>Server\IpReputationChecker.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\AuthRateLimiter.cs">
+      <Link>Server\AuthRateLimiter.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\SmtpMailer.cs">
+      <Link>Server\SmtpMailer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\UserService.cs">
+      <Link>Server\UserService.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\UploadHandler.cs">
+      <Link>Server\Handlers\UploadHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\WebApiHandler.cs">
+      <Link>Server\Handlers\WebApiHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\CaddyManager.cs">
+      <Link>Server\CaddyManager.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\CertificateStore.cs">
+      <Link>Server\CertificateStore.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\AcmeCertificateManager.cs">
+      <Link>Server\AcmeCertificateManager.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\OPDSServer.cs">
+      <Link>Server\OPDSServer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\BookDownloadHandler.cs">
+      <Link>Server\Handlers\BookDownloadHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\ImageRequestHandler.cs">
+      <Link>Server\Handlers\ImageRequestHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\OPDSRequestRouter.cs">
+      <Link>Server\Handlers\OPDSRequestRouter.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\OPDSUtilities.cs">
+      <Link>Server\Handlers\OPDSUtilities.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\ReaderHandler.cs">
+      <Link>Server\Handlers\ReaderHandler.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\ResourceHandlers.cs">
+      <Link>Server\Handlers\ResourceHandlers.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Server\Handlers\XslTransformHandler.cs">
+      <Link>Server\Handlers\XslTransformHandler.cs</Link>
+    </Compile>
+    <!-- Parsers -->
+    <Compile Include="..\FCopds\Parsers\BookParser.cs">
+      <Link>Parsers\BookParser.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Parsers\DateParser.cs">
+      <Link>Parsers\DateParser.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Parsers\ePubParser.cs">
+      <Link>Parsers\ePubParser.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Parsers\FB2Parser.cs">
+      <Link>Parsers\FB2Parser.cs</Link>
+    </Compile>
+    <!-- Scanners -->
+    <Compile Include="..\FCopds\Scanners\FileScanner.cs">
+      <Link>Scanners\FileScanner.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Scanners\ScannerEvents.cs">
+      <Link>Scanners\ScannerEvents.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Scanners\Watcher.cs">
+      <Link>Scanners\Watcher.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Scanners\ZipScanner.cs">
+      <Link>Scanners\ZipScanner.cs</Link>
+    </Compile>
+    <!-- Converters -->
+    <Compile Include="..\FCopds\Converters\FB2EpubConverter.cs">
+      <Link>Converters\FB2EpubConverter.cs</Link>
+    </Compile>
+    <!-- Utilities -->
+    <Compile Include="..\FCopds\Misc\Crypt.cs">
+      <Link>Misc\Crypt.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\EmbeddedDllLoader.cs">
+      <Link>Misc\EmbeddedDllLoader.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\Localizer.cs">
+      <Link>Misc\Localizer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\Log.cs">
+      <Link>Misc\Log.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\OPDSComparer.cs">
+      <Link>Misc\OPDSComparer.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\PortableSettingsProvider.cs">
+      <Link>Misc\PortableSettingsProvider.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\PortableSettingsProviderBase.cs">
+      <Link>Misc\PortableSettingsProviderBase.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\ServiceTools.cs">
+      <Link>Misc\ServiceTools.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\StringUtils.cs">
+      <Link>Misc\StringUtils.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\ZipEntryReader.cs">
+      <Link>Misc\ZipEntryReader.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\UPnP.cs">
+      <Link>Misc\UPnP.cs</Link>
+    </Compile>
+    <Compile Include="..\FCopds\Misc\Utils.cs">
+      <Link>Misc\Utils.cs</Link>
+    </Compile>
+    <!-- Settings -->
+    <Compile Include="..\FCopds\Properties\Settings.Designer.cs">
+      <Link>Properties\Settings.Designer.cs</Link>
+      <AutoGen>False</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>False</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <!-- ============== CONFIGURATION FILES ============== -->
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="..\FCopds\Properties\Settings.settings">
+      <Link>Properties\Settings.settings</Link>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <!-- ============== EMBEDDED RESOURCES ============== -->
+  <ItemGroup>
+    <!-- Core Libraries -->
+    <EmbeddedResource Include="..\FCopds\Libs\System.Data.SQLite.dll">
+      <Link>Libs\System.Data.SQLite.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\SharpCompress.dll">
+      <Link>Libs\SharpCompress.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\Certes.dll">
+      <Link>Libs\Certes.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\Newtonsoft.Json.dll">
+      <Link>Libs\Newtonsoft.Json.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\BouncyCastle.Crypto.dll">
+      <Link>Libs\BouncyCastle.Crypto.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\x86\SQLite.Interop.dll">
+      <Link>Libs\x86\SQLite.Interop.dll</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Libs\x64\SQLite.Interop.dll">
+      <Link>Libs\x64\SQLite.Interop.dll</Link>
+    </EmbeddedResource>
+    <!-- Core Resources -->
+    <EmbeddedResource Include="..\FCopds\Resources\xml2html.xsl">
+      <Link>Resources\xml2html.xsl</Link>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\fb2.dtd">
+      <Link>Resources\fb2.dtd</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\pluralization.xml">
+      <Link>Resources\pluralization.xml</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\translation.xml">
+      <Link>Resources\translation.xml</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\genres.xml">
+      <Link>Resources\genres.xml</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\a_aliases.txt.gz">
+      <Link>Resources\a_aliases.txt.gz</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\book_cover.jpg">
+      <Link>Resources\book_cover.jpg</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\logo.png">
+      <Link>Resources\logo.png</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\fatcat_logo_wide.png">
+      <Link>Resources\fatcat_logo_wide.png</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\fatcat_logo_square.png">
+      <Link>Resources\fatcat_logo_square.png</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\web\index.html">
+      <Link>Resources\web\index.html</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\web\app.css">
+      <Link>Resources\web\app.css</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\web\app.js">
+      <Link>Resources\web\app.js</Link>
+    </EmbeddedResource>
+    <!-- JavaScript Resources -->
+    <EmbeddedResource Include="..\FCopds\Resources\smart-header.js">
+      <Link>Resources\smart-header.js</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\infinite-scroll.js">
+      <Link>Resources\infinite-scroll.js</Link>
+    </EmbeddedResource>
+    <!-- Icons -->
+    <EmbeddedResource Include="..\FCopds\Resources\favicon.ico">
+      <Link>Resources\favicon.ico</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\trayIcon.ico">
+      <Link>Resources\trayIcon.ico</Link>
+    </EmbeddedResource>
+    <!-- Reader Resources -->
+    <EmbeddedResource Include="..\FCopds\Resources\reader\reader.html">
+      <Link>Resources\reader\reader.html</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\reader\reader-formats.js">
+      <Link>Resources\reader\reader-formats.js</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\reader\reader-main.js">
+      <Link>Resources\reader\reader-main.js</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\reader\reader-themes.css">
+      <Link>Resources\reader\reader-themes.css</Link>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\FCopds\Resources\reader\reader.css">
+      <Link>Resources\reader\reader.css</Link>
+    </EmbeddedResource>
+  </ItemGroup>
+  <!-- ============== CONTENT FILES ============== -->
+  <ItemGroup>
+    <Content Include="..\FCopds\Resources\library.ico">
+      <Link>Resources\library.ico</Link>
+    </Content>
+    <Content Include="TinyOPDS.ico" />
+  </ItemGroup>
+  <!-- ============== BUILD CONFIGURATION ============== -->
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- Post Build Events -->
+  <PropertyGroup>
+    <PostBuildEvent>if exist $(SolutionDir)\Sign\\ copy $(TargetPath) $(SolutionDir)\Sign</PostBuildEvent>
+  </PropertyGroup>
+  <!-- NuGet Package Imports and Validation -->
+</Project>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FatCatOPDS</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <nav class="topmenu">
+      <button type="button" id="btnMenuToggle" class="btn-nav mobile-only">☰</button>
+      <button type="button" id="btnAuth" class="btn-nav">Авторизация</button>
+      <span id="userBadge" class="user-badge hidden"></span>
+      <button type="button" id="btnLogout" class="btn-nav hidden">Выйти</button>
+      <button type="button" id="btnShelf" class="btn-nav hidden">Полка</button>
+      <button type="button" id="btnUpload" class="btn-nav hidden">Добавить книгу</button>
+      <button type="button" id="btnHelp" class="btn-nav">Справка</button>
+      <button type="button" id="btnTheme" class="btn-nav" title="Тема">◐</button>
+    </nav>
+    <div class="brand-banner">
+      <img src="/web/fatcat_logo_wide.png" alt="FatCatOPDS" class="brand-logo">
+      <div class="brand-meta">
+        <div class="brand-ver">FatCatOPDS v. 1.1.0.1 · @Rid_Streenger</div>
+        <div id="libInfo" class="brand-lib">Загрузка…</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside id="sidebar" class="sidebar">
+      <div class="side-tabs">
+        <button type="button" class="side-tab active" data-tab="authors">Авторы</button>
+        <button type="button" class="side-tab" data-tab="sequences">Серии</button>
+        <button type="button" class="side-tab" data-tab="genres">Жанры</button>
+        <button type="button" class="side-tab" data-tab="search">Поиск</button>
+      </div>
+      <div id="filterBox" class="filter-box">
+        <label for="sideFilter">Фильтр:</label>
+        <input id="sideFilter" type="text" placeholder="А…" autocomplete="off">
+      </div>
+      <div id="searchBox" class="search-box hidden">
+        <input id="searchInput" type="text" placeholder="Название или автор…">
+        <button type="button" id="btnSearchGo" class="btn-primary">Найти</button>
+        <label class="chk-row"><input type="checkbox" id="chkShowUploaded"> Показать загруженные</label>
+      </div>
+      <div id="sideList" class="side-list"></div>
+    </aside>
+
+    <div id="splitter" class="splitter"></div>
+
+    <section class="content">
+      <div class="books-table-wrap" id="booksScroll">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th class="col-mark" title="Полка">★</th>
+              <th class="col-title sortable" data-sort="title">Название</th>
+              <th class="col-seq sortable" data-sort="seq">№</th>
+              <th class="col-size sortable" data-sort="size">Размер</th>
+              <th class="col-date sortable" data-sort="added">Добавлена</th>
+              <th class="col-genre">Жанр</th>
+            </tr>
+          </thead>
+          <tbody id="booksBody"></tbody>
+        </table>
+        <div id="booksStatus" class="books-status"></div>
+      </div>
+
+      <article id="bookDetail" class="book-detail">
+        <div class="detail-main">
+          <h2 id="detailTitle" class="detail-title">Выберите книгу из списка</h2>
+          <div id="detailMeta" class="detail-meta"></div>
+          <div id="detailActions" class="detail-actions hidden">
+            <a id="btnRead" class="btn-accent" target="_blank" rel="noopener">Читать</a>
+            <a id="btnDlFb2" class="btn-secondary" target="_blank" rel="noopener">Скачать FB2</a>
+            <a id="btnDlEpub" class="btn-secondary" target="_blank" rel="noopener">Скачать EPUB</a>
+            <span id="shelfControls" class="shelf-controls hidden">
+              <button type="button" class="btn-tag" data-tag="reading">Читаю</button>
+              <button type="button" class="btn-tag" data-tag="favorite">Избранное</button>
+              <button type="button" class="btn-tag" data-tag="toDownload">На скачивание</button>
+            </span>
+          </div>
+          <p id="detailAnnotation" class="detail-annotation"></p>
+        </div>
+        <div class="detail-cover-wrap">
+          <img id="detailCover" src="/book_cover.jpg" alt="" class="detail-cover">
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button type="button" id="modalClose" class="modal-close">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>

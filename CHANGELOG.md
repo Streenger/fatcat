@@ -63,4 +63,4 @@
 
 ## v0.1.0 – v0.4.0 (2026-12-21)
 - Ребрендинг в **FatCatOPDS**, двухпанельный WebGUI, E2EE-прогресс и закладки, загрузка книг, защита от брутфорса `100/ч`, SMTP, переименование в `FCopds.exe` / `FCopdsCLI.exe`, отключение старых автообновлений.
-- Базовые модули: IP Firewall (`blacklist.txt`), нативный HTTPS/ACME (Certes + `SslStream` + DPAPI), Per-Monitor V2 DPI.
+- Базовые модули: IP Firewall (`blacklist.txt`), нативный HTTPS/ACME (Certes + `SslStream` + DPAPI), архиваторы (SharpCompress, MIT), Per-Monitor V2 DPI.

@@ -68,4 +68,5 @@
 - **Certes** — fszlin & contributors: https://github.com/fszlin/certes (MIT)
 - **BouncyCastle.Crypto** — Legion of the Bouncy Castle: https://github.com/bcgit/bc-csharp (MIT X11)
 - **Newtonsoft.Json** — James Newton-King: https://github.com/JamesNK/Newtonsoft.Json (MIT)
+- **SharpCompress** — Adam Hathcock & contributors: https://github.com/adamhathcock/sharpcompress (MIT)
 - **Caddy** (опциональный внешний прокси) — https://github.com/caddyserver/caddy (Apache 2.0)

@@ -1,0 +1,43 @@
+name: Build and Release
+
+on:
+  release:
+    types: [created]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      # IMPORTANT: Checkout the latest code from master branch, not the release tag
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          ref: master  # Always use latest code from master branch
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+        with:
+          nuget-version: 'latest'
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      # Restore packages for entire solution
+      - name: Restore NuGet packages
+        run: nuget restore TinyOPDS.sln
+
+      - name: Build solution
+        run: msbuild TinyOPDS.sln /p:Configuration=Release /p:Platform="Any CPU" /m
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            TinyOPDS/bin/Release/TinyOPDS.exe
+            TinyOPDSCLI/bin/Release/TinyOPDSCLI.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

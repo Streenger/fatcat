@@ -8,3 +8,6 @@ build/*.log
 build/uploads/
 build/certs/
 build/blacklist.txt
+build/caddy/
+src/**/bin/
+src/**/obj/
