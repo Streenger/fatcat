@@ -2,6 +2,15 @@
 
 Все релизы собраны для Windows (.NET Framework 4.8, портативный режим).
 
+## v1.1.0.1 (2026-12-22)
+- **Автоматический Firewall:**
+  - мгновенная блокировка (`403 Forbidden`) и автозапись IP в `blacklist.txt` при деструктивных запросах (`wp-*`, `.php`, `.asp`/`.aspx`, `.jsp`, `xmlrpc`, `.env`, `.git`, `phpmyadmin`, `cgi-bin`, `vendor/`, `../`, `etc/passwd`, `cmd=` и др.);
+  - автобан агрессивных ботов и сканеров по `User-Agent` (`PetalBot`, `Bytespider`, `SemrushBot`, `AhrefsBot`, `MJ12bot`, `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, `CCBot`, `Nikto`, `sqlmap`, `wpscan` и др.) без затрагивания браузеров, OPDS-читалок, Googlebot и `/.well-known/acme-challenge/*`;
+  - защита от самоблокировки: `localhost` и приватные сети (`10.*`, `192.168.*`, `172.16–31.*`, link-local/ULA) никогда не банятся;
+  - асинхронная фоновая проверка новых внешних IP через **`htmlweb.ru`** (`ip_spam_check`, TTL-кэш `24 ч`, rate-limit, `api_key` хранится в DPAPI) — модуль `IpReputationChecker.cs`;
+  - на вкладке **«Безопасность»** добавлен блок **«Автоматический Firewall (атаки, боты и проверка IP)»**;
+  - в `blacklist.txt` по результатам анализа лога внесены подтверждённые атакующие IP/подсети (`20.22.186.66`, `43.224.156.27`, `103.240.76.183`, `114.119.128.0/18`, `57.141.0.0/16`).
+
 ## v1.0.1.0 (2026-12-22)
 - Первый стабильный релиз **FatCatOPDS 1.0.1.0**.
 - Встроенный [README.txt](README.txt) в `FCopds.exe`: автоматически создаётся в каталоге программы при первом запуске рядом с `FCopds.cfg`, `books.sqlite` и `users.sqlite`.

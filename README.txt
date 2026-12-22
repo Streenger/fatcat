@@ -1,5 +1,5 @@
 ================================================================================
-  FatCatOPDS v. 1.0.1.0 (@Rid_Streenger)
+  FatCatOPDS v. 1.1.0.1 (@Rid_Streenger)
   Легковесный OPDS- и веб-сервер домашней библиотеки (FB2 / EPUB)
 ================================================================================
 
@@ -57,7 +57,7 @@ E2EE-шифрованием прогресса чтения и закладок,
 
 АВТОРЫ И БЛАГОДАРНОСТИ
 ----------------------
-FatCatOPDS v. 1.0.1.0 (@Rid_Streenger)
+FatCatOPDS v. 1.1.0.1 (@Rid_Streenger)
 Copyright (c) 2026 Rid Streenger (rid@streenger.net)
 Репозиторий: https://github.com/Streenger/fatcat
 Исходный код: https://github.com/Streenger/tinyopds

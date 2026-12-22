@@ -1,4 +1,4 @@
-# FatCatOPDS v. 1.0.1.0
+# FatCatOPDS v. 1.1.0.1
 
 Легковесный **OPDS- и веб-сервер** для домашней электронной библиотеки (FB2 / EPUB) под Windows (.NET Framework 4.8).
 Разработан как развитие проекта [TinyOPDS](https://github.com/sensboston/tinyopds) (SeNSSoFT / sensboston, MIT).
@@ -17,7 +17,7 @@
   - **E2EE-шифрование прогресса и закладок** в браузере паролем пользователя (`PBKDF2-HMAC-SHA256` + `AES-256-GCM`) — на сервере хранится только хэш пароля.
 - **Безопасность**:
   - защита от подбора пароля (бан IP после **100** неудачных попыток за 1 час);
-  - **IP Firewall** по чёрному списку (`blacklist.txt`, IPv4/IPv6/CIDR, автоперезагрузка без рестарта);
+  - **IP Firewall** по чёрному списку (`blacklist.txt`, IPv4/IPv6/CIDR, автоперезагрузка без рестарта), **автобан** деструктивных запросов (`wp-*`, `.php`, `.env`, `.git`, `xmlrpc`, `../` и др.) и агрессивных ботов (`PetalBot`, `Meta-ExternalAgent`, `GPTBot`, `ClaudeBot`, сканеры), плюс опциональная фоновая проверка новых IP через **htmlweb.ru** (DPAPI API key, TTL-кэш `24 ч`);
   - **SMTP** для подтверждения email и восстановления пароля;
   - опциональный встроенный **HTTPS/ACME** (Let's Encrypt через Certes), либо внешний **Caddy** / ручной `.pfx`.
 - **Разделённые базы данных**:
@@ -48,7 +48,7 @@
 
 ## Состав архива (портативный режим)
 
-- `FCopds.exe` + `FCopds.exe.config` — GUI-сервер FatCatOPDS `1.0.1.0`
+- `FCopds.exe` + `FCopds.exe.config` — GUI-сервер FatCatOPDS `1.1.0.1`
 - `FCopdsCLI.exe` — консольная версия
 - `README.txt` — памятка (также создаётся автоматически при первом запуске `FCopds.exe`)
 - `README.md`, `CHANGELOG.md`, `LICENSE`
