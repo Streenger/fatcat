@@ -172,10 +172,10 @@ namespace TinyOPDS.Server
 
         private static readonly string[] ExploitMarkers =
         {
-            "/wp-", "/wordpress", "/xmlrpc", "/.env", "/.git", "/.svn",
+            "/wp-", "/wordpress", "/xmlrpc", "/.env", "/.git", "/.svn", "/.npmrc",
             "/.htaccess", "/.htpasswd", "/phpmyadmin", "/pma/", "/cgi-bin",
             "/vendor/", "/actuator", "/solr/", "/wlwmanifest", "/eval-stdin",
-            "/boaform", "/hnap1", "/setup.cgi", "etc/passwd", "cmd=",
+            "/boaform", "/hnap1", "/setup.cgi", "/api/mcp", "etc/passwd", "cmd=",
             "../", "..\\", "%2e%2e", "/tinyfilemanager", "/wp_filemanager"
         };
 
@@ -249,6 +249,12 @@ namespace TinyOPDS.Server
                     reason = "ext:" + ExploitExtensions[i];
                     return true;
                 }
+            }
+            if (pathOnly == "/mcp" || pathOnly.StartsWith("/mcp/", StringComparison.Ordinal) ||
+                pathOnly == "/sse" || pathOnly.StartsWith("/sse/", StringComparison.Ordinal))
+            {
+                reason = "exploit:" + pathOnly;
+                return true;
             }
             return false;
         }

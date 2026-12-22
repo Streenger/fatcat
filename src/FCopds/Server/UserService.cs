@@ -242,11 +242,28 @@ namespace TinyOPDS.Server
             if (!userId.HasValue)
                 return Fail(400, "Reset link is invalid or expired.");
 
+            return AdminSetPassword(userId.Value, newPassword, true);
+        }
+
+        public static AuthResult AdminSetPassword(long userId, string newPassword, bool clearEncryptedState)
+        {
+            if (Repository == null)
+                return Fail(503, "User database is not initialized.");
+            if (string.IsNullOrEmpty(newPassword) || newPassword.Length < 8)
+                return Fail(400, "Пароль должен содержать не менее 8 символов.");
+
+            var user = Repository.GetUserById(userId);
+            if (user == null)
+                return Fail(404, "Пользователь не найден.");
+
             string salt;
             string hash = HashPassword(newPassword, out salt);
             string newKdfSalt = Convert.ToBase64String(RandomBytes(16));
-            Repository.ResetUserPassword(userId.Value, hash, salt, newKdfSalt, true);
-            return new AuthResult { Success = true };
+            Repository.ResetUserPassword(userId, hash, salt, newKdfSalt, clearEncryptedState);
+            user.PasswordHash = hash;
+            user.PasswordSalt = salt;
+            user.KdfSalt = newKdfSalt;
+            return new AuthResult { Success = true, StatusCode = 200, User = user };
         }
 
         private static AuthResult Fail(int status, string msg)

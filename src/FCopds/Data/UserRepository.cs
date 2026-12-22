@@ -329,6 +329,39 @@ namespace TinyOPDS.Data
             }
         }
 
+        public List<UserRecord> GetUsers(string emailFilter = null, int limit = 500)
+        {
+            var list = new List<UserRecord>();
+            string f = (emailFilter ?? string.Empty).Trim();
+            string like = "%" + f + "%";
+            if (limit < 1) limit = 1;
+            if (limit > 5000) limit = 5000;
+
+            lock (dbLock)
+            {
+                EnsureOpen();
+                using (var cmd = connection.CreateCommand())
+                {
+                    if (string.IsNullOrEmpty(f))
+                    {
+                        cmd.CommandText = "SELECT ID, Email, DisplayName, PasswordHash, PasswordSalt, KdfSalt, EmailVerified, CreatedAt, LastLoginAt FROM Users ORDER BY LastLoginAt DESC, CreatedAt DESC LIMIT @lim;";
+                        AddParams(cmd, new object[] { "@lim", limit });
+                    }
+                    else
+                    {
+                        cmd.CommandText = "SELECT ID, Email, DisplayName, PasswordHash, PasswordSalt, KdfSalt, EmailVerified, CreatedAt, LastLoginAt FROM Users WHERE Email LIKE @like COLLATE NOCASE OR DisplayName LIKE @like COLLATE NOCASE ORDER BY LastLoginAt DESC, CreatedAt DESC LIMIT @lim;";
+                        AddParams(cmd, new object[] { "@like", like, "@lim", limit });
+                    }
+                    using (var r = cmd.ExecuteReader())
+                    {
+                        while (r.Read())
+                            list.Add(ReadUser(r));
+                    }
+                }
+            }
+            return list;
+        }
+
         private static UserRecord ReadUser(IDataReader r)
         {
             return new UserRecord

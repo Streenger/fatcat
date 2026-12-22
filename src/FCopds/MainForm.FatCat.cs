@@ -26,6 +26,13 @@ namespace TinyOPDS
         private CheckBox normalizeLibraryCheck;
         private ToolTip scannerToolTip;
         private bool initializingSmtpControls;
+        private Label authUserSearchLabel;
+        private TextBox authUserSearchBox;
+        private Button authUserSearchBtn;
+        private Button authUserRefreshBtn;
+        private Button authUserResetPassBtn;
+        private Label authUserCountLabel;
+        private DataGridView authUsersGrid;
 
         private void InitializeFatCatBrandingAndAdminUi()
         {
@@ -97,10 +104,12 @@ namespace TinyOPDS
                     Location = new Point(useHTTPAuth != null ? useHTTPAuth.Left : 20, 12),
                     Size = new Size(Math.Max(380, tabPage5.ClientSize.Width - 40), 34),
                     Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right,
-                    Text = "Авторизация пользователей перенесена в WebGUI (email + пароль). Защита от подбора: бан по IP после 100 неудачных попыток за 1 час."
+                    Text = "Зарегистрированные пользователи WebGUI (email + пароль). Защита от подбора: бан по IP после 100 неудачных попыток за 1 час."
                 };
                 tabPage5.Controls.Add(info);
             }
+
+            BuildAuthUsersControls();
 
             if (clearAuthorizedClients != null)
             {
@@ -311,7 +320,10 @@ namespace TinyOPDS
             if (tabControl1.SelectedTab == tabPageSecurity)
                 LayoutSecurityTab();
             else if (tabControl1.SelectedTab == tabPage5)
+            {
                 LayoutAuthTab();
+                RefreshAuthUsersList();
+            }
             else if (tabControl1.SelectedTab == tabPage7)
                 tabPage7.PerformLayout();
 
@@ -320,6 +332,229 @@ namespace TinyOPDS
                 float dpiScale = 1.0f;
                 try { using (Graphics g = CreateGraphics()) dpiScale = Math.Max(1.0f, g.DpiX / 96f); } catch { }
                 EnsureReadableLabelSizes(tabControl1.SelectedTab, dpiScale);
+            }
+        }
+
+        private void BuildAuthUsersControls()
+        {
+            if (tabPage5 == null || authUsersGrid != null) return;
+
+            if (dataGridView1 != null)
+            {
+                dataGridView1.Visible = false;
+                dataGridView1.Enabled = false;
+            }
+            if (banClients != null) banClients.Visible = false;
+            if (wrongAttemptsCount != null) wrongAttemptsCount.Visible = false;
+            if (label24 != null) label24.Visible = false;
+
+            authUserSearchLabel = new Label
+            {
+                Name = "authUserSearchLabel",
+                Text = "Поиск (email):",
+                AutoSize = true,
+                Tag = "auth-users-ui"
+            };
+            authUserSearchBox = new TextBox
+            {
+                Name = "authUserSearchBox",
+                Width = 220,
+                Tag = "auth-users-ui"
+            };
+            authUserSearchBox.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    RefreshAuthUsersList();
+                }
+            };
+            authUserSearchBtn = new Button
+            {
+                Name = "authUserSearchBtn",
+                Text = "Найти",
+                Width = 74,
+                Height = 26,
+                UseVisualStyleBackColor = true,
+                Tag = "auth-users-ui"
+            };
+            authUserSearchBtn.Click += (s, e) => RefreshAuthUsersList();
+
+            authUserRefreshBtn = new Button
+            {
+                Name = "authUserRefreshBtn",
+                Text = "Обновить",
+                Width = 86,
+                Height = 26,
+                UseVisualStyleBackColor = true,
+                Tag = "auth-users-ui"
+            };
+            authUserRefreshBtn.Click += (s, e) => RefreshAuthUsersList();
+
+            authUserResetPassBtn = new Button
+            {
+                Name = "authUserResetPassBtn",
+                Text = "Сменить пароль...",
+                Width = 132,
+                Height = 26,
+                UseVisualStyleBackColor = true,
+                Tag = "auth-users-ui"
+            };
+            authUserResetPassBtn.Click += (s, e) => OpenResetPasswordForSelectedUser();
+
+            authUserCountLabel = new Label
+            {
+                Name = "authUserCountLabel",
+                Text = "Пользователей: 0",
+                AutoSize = true,
+                Tag = "auth-users-ui"
+            };
+
+            authUsersGrid = new DataGridView
+            {
+                Name = "authUsersGrid",
+                ReadOnly = true,
+                AllowUserToAddRows = false,
+                AllowUserToDeleteRows = false,
+                AllowUserToResizeRows = false,
+                RowHeadersVisible = false,
+                SelectionMode = DataGridViewSelectionMode.FullRowSelect,
+                MultiSelect = false,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                BackgroundColor = SystemColors.Window,
+                Tag = "auth-users-ui"
+            };
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colId", HeaderText = "ID", FillWeight = 10 });
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colEmail", HeaderText = "Email", FillWeight = 32 });
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colName", HeaderText = "Имя", FillWeight = 20 });
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colVerified", HeaderText = "Подтв.", FillWeight = 10 });
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colCreated", HeaderText = "Регистрация", FillWeight = 14 });
+            authUsersGrid.Columns.Add(new DataGridViewTextBoxColumn { Name = "colLastLogin", HeaderText = "Вход", FillWeight = 14 });
+            authUsersGrid.CellDoubleClick += (s, e) =>
+            {
+                if (e.RowIndex >= 0) OpenResetPasswordForSelectedUser();
+            };
+
+            tabPage5.Controls.Add(authUserSearchLabel);
+            tabPage5.Controls.Add(authUserSearchBox);
+            tabPage5.Controls.Add(authUserSearchBtn);
+            tabPage5.Controls.Add(authUserRefreshBtn);
+            tabPage5.Controls.Add(authUserResetPassBtn);
+            tabPage5.Controls.Add(authUserCountLabel);
+            tabPage5.Controls.Add(authUsersGrid);
+
+            RefreshAuthUsersList();
+        }
+
+        private void RefreshAuthUsersList()
+        {
+            if (authUsersGrid == null) return;
+            try
+            {
+                authUsersGrid.Rows.Clear();
+                if (UserService.Repository == null)
+                {
+                    if (authUserCountLabel != null) authUserCountLabel.Text = "БД пользователей не готова";
+                    return;
+                }
+
+                string filter = authUserSearchBox != null ? authUserSearchBox.Text.Trim() : string.Empty;
+                var users = UserService.Repository.GetUsers(filter, 500);
+                foreach (var u in users)
+                {
+                    string created = u.CreatedAtTicks > 0 ? new DateTime(u.CreatedAtTicks, DateTimeKind.Utc).ToLocalTime().ToString("dd.MM.yyyy HH:mm") : "—";
+                    string lastLogin = u.LastLoginAtTicks.HasValue && u.LastLoginAtTicks.Value > 0 ? new DateTime(u.LastLoginAtTicks.Value, DateTimeKind.Utc).ToLocalTime().ToString("dd.MM.yyyy HH:mm") : "—";
+                    int idx = authUsersGrid.Rows.Add(
+                        u.Id,
+                        u.Email ?? string.Empty,
+                        u.DisplayName ?? string.Empty,
+                        u.EmailVerified ? "Да" : "Нет",
+                        created,
+                        lastLogin);
+                    authUsersGrid.Rows[idx].Tag = u;
+                }
+                if (authUserCountLabel != null)
+                    authUserCountLabel.Text = "Пользователей: " + users.Count;
+            }
+            catch (Exception ex)
+            {
+                if (authUserCountLabel != null)
+                    authUserCountLabel.Text = "Ошибка: " + ex.Message;
+            }
+        }
+
+        private void OpenResetPasswordForSelectedUser()
+        {
+            if (authUsersGrid == null || authUsersGrid.SelectedRows.Count == 0)
+            {
+                MessageBox.Show(this, "Выберите пользователя в списке.", "Смена пароля", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            var user = authUsersGrid.SelectedRows[0].Tag as TinyOPDS.Data.UserRecord;
+            if (user == null) return;
+
+            using (var dlg = new Form())
+            {
+                dlg.Text = "Смена пароля пользователя";
+                dlg.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dlg.StartPosition = FormStartPosition.CenterParent;
+                dlg.MinimizeBox = false;
+                dlg.MaximizeBox = false;
+                dlg.ClientSize = new Size(440, 235);
+                dlg.Font = Font;
+
+                var lblUser = new Label
+                {
+                    Left = 14, Top = 14, Width = 412, Height = 22,
+                    Text = string.Format("Пользователь: {0} ({1})", user.Email, user.DisplayName)
+                };
+                var lblNew = new Label { Left = 14, Top = 48, Width = 160, Height = 20, Text = "Новый пароль (мин. 8):" };
+                var txtNew = new TextBox { Left = 180, Top = 45, Width = 244, UseSystemPasswordChar = true };
+                var lblConf = new Label { Left = 14, Top = 80, Width = 160, Height = 20, Text = "Повторите пароль:" };
+                var txtConf = new TextBox { Left = 180, Top = 77, Width = 244, UseSystemPasswordChar = true };
+                var chkShow = new CheckBox { Left = 180, Top = 106, Width = 180, Text = "Показать пароль" };
+                chkShow.CheckedChanged += (s, e) =>
+                {
+                    txtNew.UseSystemPasswordChar = !chkShow.Checked;
+                    txtConf.UseSystemPasswordChar = !chkShow.Checked;
+                };
+                var chkClearState = new CheckBox
+                {
+                    Left = 14, Top = 134, Width = 412, Height = 40,
+                    Checked = true,
+                    Text = "Сбросить зашифрованный прогресс и закладки\r\n(шифруются старым паролем; активные сессии будут завершены)"
+                };
+                var btnOk = new Button { Text = "Сохранить", Left = 244, Top = 188, Width = 90, Height = 30 };
+                var btnCancel = new Button { Text = "Отмена", Left = 340, Top = 188, Width = 84, Height = 30, DialogResult = DialogResult.Cancel };
+
+                btnOk.Click += (s, e) =>
+                {
+                    if (txtNew.Text.Length < 8)
+                    {
+                        MessageBox.Show(dlg, "Пароль должен содержать не менее 8 символов.", "Смена пароля", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (txtNew.Text != txtConf.Text)
+                    {
+                        MessageBox.Show(dlg, "Пароли не совпадают.", "Смена пароля", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    var res = UserService.AdminSetPassword(user.Id, txtNew.Text, chkClearState.Checked);
+                    if (!res.Success)
+                    {
+                        MessageBox.Show(dlg, res.Error ?? "Не удалось сменить пароль.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    MessageBox.Show(dlg, "Пароль успешно изменён для " + user.Email + ".\nАктивные сессии пользователя завершены.", "Смена пароля", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    dlg.DialogResult = DialogResult.OK;
+                    dlg.Close();
+                };
+
+                dlg.Controls.AddRange(new Control[] { lblUser, lblNew, txtNew, lblConf, txtConf, chkShow, chkClearState, btnOk, btnCancel });
+                dlg.AcceptButton = btnOk;
+                dlg.CancelButton = btnCancel;
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                    RefreshAuthUsersList();
             }
         }
 
@@ -347,26 +582,46 @@ namespace TinyOPDS
 
             int rowY = Math.Max(topY, 34);
             int x = pad;
-            if (banClients != null)
+            if (authUserSearchLabel != null)
             {
-                banClients.Left = x;
-                banClients.Top = rowY + 2;
-                x = banClients.Right + 6;
+                authUserSearchLabel.AutoSize = true;
+                authUserSearchLabel.Left = x;
+                authUserSearchLabel.Top = rowY + 4;
+                x = authUserSearchLabel.Right + 6;
             }
-            if (wrongAttemptsCount != null)
+            if (authUserSearchBox != null)
             {
-                wrongAttemptsCount.Left = x;
-                wrongAttemptsCount.Top = rowY;
-                x = wrongAttemptsCount.Right + 6;
+                authUserSearchBox.Left = x;
+                authUserSearchBox.Top = rowY + 1;
+                authUserSearchBox.Width = Math.Max(140, Math.Min(260, availW - 460));
+                x = authUserSearchBox.Right + 6;
             }
-            if (label24 != null)
+            if (authUserSearchBtn != null)
             {
-                label24.AutoSize = true;
-                label24.Left = x;
-                label24.Top = rowY + 3;
+                authUserSearchBtn.Left = x;
+                authUserSearchBtn.Top = rowY;
+                x = authUserSearchBtn.Right + 6;
+            }
+            if (authUserRefreshBtn != null)
+            {
+                authUserRefreshBtn.Left = x;
+                authUserRefreshBtn.Top = rowY;
+                x = authUserRefreshBtn.Right + 6;
+            }
+            if (authUserResetPassBtn != null)
+            {
+                authUserResetPassBtn.Left = x;
+                authUserResetPassBtn.Top = rowY;
+                x = authUserResetPassBtn.Right + 10;
+            }
+            if (authUserCountLabel != null)
+            {
+                authUserCountLabel.AutoSize = true;
+                authUserCountLabel.Left = x;
+                authUserCountLabel.Top = rowY + 4;
             }
 
-            int gridTop = rowY + 32;
+            int gridTop = rowY + 34;
             int btnH = clearAuthorizedClients != null ? Math.Max(30, clearAuthorizedClients.Height) : 30;
             int btnTop = availH - btnH - pad;
             if (clearAuthorizedClients != null)
@@ -390,12 +645,12 @@ namespace TinyOPDS
                 sx = sc.Right + (i % 2 == 0 ? 4 : 18);
             }
 
-            if (dataGridView1 != null)
+            if (authUsersGrid != null)
             {
-                dataGridView1.Left = pad;
-                dataGridView1.Top = gridTop;
-                dataGridView1.Width = Math.Max(200, availW - pad * 2);
-                dataGridView1.Height = Math.Max(80, statsY - gridTop - 6);
+                authUsersGrid.Left = pad;
+                authUsersGrid.Top = gridTop;
+                authUsersGrid.Width = Math.Max(200, availW - pad * 2);
+                authUsersGrid.Height = Math.Max(80, statsY - gridTop - 6);
             }
         }
 
