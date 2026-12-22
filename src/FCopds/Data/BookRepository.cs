@@ -1105,6 +1105,56 @@ namespace TinyOPDS.Data
         }
 
         /// <summary>
+        /// Batch count of active books for multiple authors in a single SQL query per chunk (eliminates N+1)
+        /// </summary>
+        public Dictionary<string, int> GetBooksByAuthorsCountBatch(IList<string> authorNames)
+        {
+            var result = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (authorNames == null || authorNames.Count == 0) return result;
+
+            const int chunkSize = 400;
+            string languageFilter = GetLanguageFilter();
+            bool hasLang = !string.IsNullOrEmpty(languageFilter);
+
+            for (int start = 0; start < authorNames.Count; start += chunkSize)
+            {
+                int count = Math.Min(chunkSize, authorNames.Count - start);
+                var parameters = new List<IDbDataParameter>(count + (hasLang ? 1 : 0));
+                var sb = new System.Text.StringBuilder();
+                sb.Append("SELECT a.Name, COUNT(*) FROM Authors a ");
+                sb.Append("INNER JOIN BookAuthors ba ON a.ID = ba.AuthorID ");
+                sb.Append("INNER JOIN Books b ON ba.BookID = b.ID ");
+                sb.Append("WHERE b.ReplacedByID IS NULL ");
+                if (hasLang)
+                {
+                    sb.Append("AND b.Language = @Language ");
+                    parameters.Add(DatabaseManager.CreateParameter("@Language", languageFilter));
+                }
+                sb.Append("AND a.Name IN (");
+                for (int i = 0; i < count; i++)
+                {
+                    if (i > 0) sb.Append(',');
+                    string paramName = "@a" + i;
+                    sb.Append(paramName);
+                    parameters.Add(DatabaseManager.CreateParameter(paramName, authorNames[start + i]));
+                }
+                sb.Append(") GROUP BY a.Name");
+
+                var rows = db.ExecuteQuery<(string Name, int BookCount)>(
+                    sb.ToString(),
+                    reader => (reader.GetString(0), Convert.ToInt32(reader.GetValue(1))),
+                    parameters.ToArray());
+
+                foreach (var row in rows)
+                {
+                    result[row.Name] = row.BookCount;
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Count author's books with and without series (without loading the books)
         /// </summary>
         public (int withSeries, int withoutSeries) GetAuthorSeriesStructure(string authorName)
@@ -1852,10 +1902,11 @@ namespace TinyOPDS.Data
                 {
                     // Apply language filter
                     query = @"
-                        SELECT g.Tag, g.ParentName, g.Name, g.Translation, COUNT(DISTINCT b.ID) as BookCount
+                        SELECT g.Tag, g.ParentName, g.Name, g.Translation, COUNT(*) as BookCount
                         FROM Genres g
-                        LEFT JOIN BookGenres bg ON g.Tag = bg.GenreTag
-                        LEFT JOIN Books b ON bg.BookID = b.ID AND b.Language = @Language AND b.ReplacedByID IS NULL
+                        INNER JOIN BookGenres bg ON g.Tag = bg.GenreTag
+                        INNER JOIN Books b ON bg.BookID = b.ID
+                        WHERE b.Language = @Language AND b.ReplacedByID IS NULL
                         GROUP BY g.Tag, g.ParentName, g.Name, g.Translation
                         HAVING BookCount > 0
                         ORDER BY g.ParentName, g.Name";
@@ -2234,7 +2285,7 @@ namespace TinyOPDS.Data
                 else
                 {
                     query = @"
-                        SELECT bg.GenreTag, COUNT(DISTINCT b.ID) as BookCount
+                        SELECT bg.GenreTag, COUNT(*) as BookCount
                         FROM BookGenres bg
                         INNER JOIN Books b ON bg.BookID = b.ID
                         WHERE b.Language = @Language AND b.ReplacedByID IS NULL

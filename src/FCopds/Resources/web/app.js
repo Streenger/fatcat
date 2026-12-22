@@ -93,6 +93,23 @@
     updateAuthUi();
   }
 
+  const sideListCache = new Map();
+  const SIDE_CACHE_TTL_MS = 120000;
+  const SIDE_CACHE_MAX = 40;
+
+  async function apiCachedSide(url) {
+    const now = Date.now();
+    const hit = sideListCache.get(url);
+    if (hit && now - hit.ts < SIDE_CACHE_TTL_MS) return hit.data;
+    const data = await api(url);
+    if (sideListCache.size >= SIDE_CACHE_MAX) {
+      const oldestKey = sideListCache.keys().next().value;
+      sideListCache.delete(oldestKey);
+    }
+    sideListCache.set(url, { ts: now, data });
+    return data;
+  }
+
   async function loadSideList() {
     const listEl = $("sideList");
     if (state.sideTab === "search") {
@@ -104,13 +121,13 @@
       const q = encodeURIComponent(state.filterText.trim());
       let data, html = "";
       if (state.sideTab === "authors") {
-        data = await api("/api/catalog/authors?filter=" + q + "&limit=300");
+        data = await apiCachedSide("/api/catalog/authors?filter=" + q + "&limit=300");
         html = data.items.map((a) => `<div class="side-item" data-type="author" data-val="${esc(a.name)}">${esc(a.name)} (${a.count})</div>`).join("");
       } else if (state.sideTab === "sequences") {
-        data = await api("/api/catalog/sequences?filter=" + q + "&limit=300");
+        data = await apiCachedSide("/api/catalog/sequences?filter=" + q + "&limit=300");
         html = data.items.map((s) => `<div class="side-item" data-type="sequence" data-val="${esc(s.name)}">${esc(s.name)} (${s.count})</div>`).join("");
       } else if (state.sideTab === "genres") {
-        data = await api("/api/catalog/genres?filter=" + q);
+        data = await apiCachedSide("/api/catalog/genres?filter=" + q);
         html = data.items.map((g) => `<div class="side-item" data-type="genre" data-val="${esc(g.tag)}">${esc(g.name)} (${g.count})</div>`).join("");
       }
       listEl.innerHTML = html || '<div class="books-status">Ничего не найдено</div>';

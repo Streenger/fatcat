@@ -188,13 +188,16 @@ namespace TinyOPDS.Server
             if (filtered.Count == 0 && authors.Count > 0)
                 filtered = authors;
 
-            var page = filtered.Skip(offset).Take(limit).Select(a => new
+            var pageNames = filtered.Skip(offset).Take(limit).ToList();
+            var countsMap = Library.GetBooksByAuthorsCountBatch(pageNames);
+            var page = pageNames.Select(a =>
             {
-                name = a,
-                count = Library.GetBooksByAuthorCount(a)
+                int c;
+                countsMap.TryGetValue(a, out c);
+                return new { name = a, count = c };
             }).ToList();
 
-            WriteJson(processor, 200, "OK", new { total = filtered.Count, offset = offset, items = page });
+            WriteJson(processor, 200, "OK", new { total = filtered.Count, offset = offset, items = page }, "Cache-Control: private, max-age=60");
         }
 
         private void HandleSequences(HttpProcessor processor, NameValueCollection query)
@@ -203,30 +206,26 @@ namespace TinyOPDS.Server
             int limit = Clamp(ParseInt(query["limit"], 200), 1, 500);
             int offset = Math.Max(0, ParseInt(query["offset"], 0));
 
-            var all = Library.GetSequencesWithCount(string.Empty) ?? new List<(string Name, int BookCount)>();
-            var filtered = string.IsNullOrEmpty(filter)
-                ? all
-                : all.Where(s => s.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
-
-            var page = filtered.Skip(offset).Take(limit).Select(s => new { name = s.Name, count = s.BookCount }).ToList();
-            WriteJson(processor, 200, "OK", new { total = filtered.Count, offset = offset, items = page });
+            int total;
+            var pageItems = Library.GetSequencesPage(filter, offset, limit, out total);
+            var page = pageItems.Select(s => new { name = s.Name, count = s.BookCount }).ToList();
+            WriteJson(processor, 200, "OK", new { total = total, offset = offset, items = page }, "Cache-Control: private, max-age=60");
         }
 
         private void HandleGenres(HttpProcessor processor, NameValueCollection query)
         {
             string filter = (query["filter"] ?? string.Empty).Trim();
             bool isRu = string.Equals(Localizer.Language, "ru", StringComparison.OrdinalIgnoreCase);
-            var stats = Library.GetGenreStatistics() ?? new Dictionary<string, int>();
-            var genres = Library.Genres ?? new List<Genre>();
+            var genresWithBooks = Library.GetGenresWithBooks() ?? new List<(Genre genre, int bookCount)>();
 
             // Группируем жанры с одинаковым отображаемым названием (напр. sf_history + sf_history_avant),
             // объединяя теги через запятую и суммируя счётчики.
             var merged = new Dictionary<string, (string Label, List<string> Tags, int Count, string PrimaryTag)>(StringComparer.OrdinalIgnoreCase);
-            foreach (var g in genres)
+            foreach (var entry in genresWithBooks)
             {
-                int count = 0;
-                stats.TryGetValue(g.Tag, out count);
-                if (count <= 0) continue;
+                var g = entry.genre;
+                int count = entry.bookCount;
+                if (g == null || count <= 0) continue;
                 string label = isRu && !string.IsNullOrWhiteSpace(g.Translation) ? g.Translation : g.Name;
                 if (!string.IsNullOrEmpty(filter) &&
                     label.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0 &&
@@ -254,7 +253,7 @@ namespace TinyOPDS.Server
                 .Select(v => (object)new { tag = string.Join(",", v.Tags), name = v.Label, group = "", count = v.Count })
                 .ToList();
 
-            WriteJson(processor, 200, "OK", new { total = list.Count, items = list });
+            WriteJson(processor, 200, "OK", new { total = list.Count, items = list }, "Cache-Control: private, max-age=60");
         }
 
         private void HandleBooks(HttpProcessor processor, NameValueCollection query)

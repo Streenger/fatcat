@@ -210,6 +210,9 @@ namespace TinyOPDS.Data
             -- OPTIMIZED: Composite index for active books (most queries filter by ReplacedByID IS NULL)
             CREATE INDEX IF NOT EXISTS idx_books_active_composite ON Books(ReplacedByID, AddedDate DESC) WHERE ReplacedByID IS NULL;
             
+            -- OPTIMIZED: Index for language-filtered active book queries (genres/sequences/authors)
+            CREATE INDEX IF NOT EXISTS idx_books_lang_active ON Books(Language, ReplacedByID) WHERE ReplacedByID IS NULL;
+            
             -- OPTIMIZED: Index for counting FB2 and EPUB books
             CREATE INDEX IF NOT EXISTS idx_books_filename_replaced ON Books(FileName, ReplacedByID) WHERE ReplacedByID IS NULL;
             

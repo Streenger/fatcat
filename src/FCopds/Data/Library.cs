@@ -70,6 +70,7 @@ namespace TinyOPDS.Data
 
         // Navigation statistics cache (genre and series book counts), reset by InvalidateCache
         private static Dictionary<string, int> cachedGenreStatistics = null;
+        private static List<(Genre genre, int bookCount)> cachedGenresWithBooks = null;
         private static List<(string Name, int BookCount)> cachedSequencesWithCount = null;
         private static string navigationCacheKey = null;
         private static DateTime lastNavigationCacheUpdate = DateTime.MinValue;
@@ -181,6 +182,9 @@ namespace TinyOPDS.Data
                     }
 
                     LibraryLoaded?.Invoke(null, EventArgs.Empty);
+
+                // Pre-warm navigation caches in background so first WebGUI/OPDS click is instant
+                Task.Run(() => WarmNavigationCaches());
                     return;
                 }
             }
@@ -228,6 +232,9 @@ namespace TinyOPDS.Data
                 SaveStatsToDatabase();
 
                 LibraryLoaded?.Invoke(null, EventArgs.Empty);
+
+                // Pre-warm navigation caches in background so first WebGUI/OPDS click is instant
+                Task.Run(() => WarmNavigationCaches());
             }
             catch (Exception ex)
             {
@@ -742,6 +749,7 @@ namespace TinyOPDS.Data
             lock (navigationCacheLock)
             {
                 cachedGenreStatistics = null;
+                cachedGenresWithBooks = null;
                 cachedSequencesWithCount = null;
             }
 
@@ -895,9 +903,7 @@ namespace TinyOPDS.Data
 
                 try
                 {
-                    // Get genres with books from database
-                    var genresWithBooks = bookRepository.GetGenresWithBooks();
-
+                    var genresWithBooks = GetGenresWithBooks();
                     var useCyrillic = Properties.Settings.Default.SortOrder > 0;
                     var comparer = new OPDSComparer(useCyrillic);
 
@@ -911,6 +917,44 @@ namespace TinyOPDS.Data
                     Log.WriteLine(LogLevel.Error, "Error getting genres: {0}", ex.Message);
                     return new List<Genre>();
                 }
+            }
+        }
+
+        /// <summary>
+        /// Cached genres with book counts (must not mutate returned list)
+        /// </summary>
+        public static List<(Genre genre, int bookCount)> GetGenresWithBooks()
+        {
+            if (bookRepository == null) return new List<(Genre genre, int bookCount)>();
+
+            lock (navigationCacheLock)
+            {
+                ValidateNavigationCache();
+                if (cachedGenresWithBooks != null) return cachedGenresWithBooks;
+
+                var list = bookRepository.GetGenresWithBooks();
+                if (list != null && list.Count > 0) cachedGenresWithBooks = list;
+                return list ?? new List<(Genre genre, int bookCount)>();
+            }
+        }
+
+        /// <summary>
+        /// Pre-warm genre and sequence caches in background after startup
+        /// </summary>
+        private static void WarmNavigationCaches()
+        {
+            try
+            {
+                var sw = System.Diagnostics.Stopwatch.StartNew();
+                GetGenresWithBooks();
+                GetGenreStatistics();
+                GetSequencesPage(null, 0, 1, out _);
+                sw.Stop();
+                Log.WriteLine("Navigation caches warmed in {0} ms", sw.ElapsedMilliseconds);
+            }
+            catch (Exception ex)
+            {
+                Log.WriteLine(LogLevel.Warning, "WarmNavigationCaches error: {0}", ex.Message);
             }
         }
 
@@ -1814,6 +1858,16 @@ namespace TinyOPDS.Data
         }
 
         /// <summary>
+        /// Batch count of active books for multiple authors in a single SQL query
+        /// </summary>
+        public static Dictionary<string, int> GetBooksByAuthorsCountBatch(IList<string> authorNames)
+        {
+            if (bookRepository == null || authorNames == null || authorNames.Count == 0)
+                return new Dictionary<string, int>(StringComparer.Ordinal);
+            return bookRepository.GetBooksByAuthorsCountBatch(authorNames);
+        }
+
+        /// <summary>
         /// Count author's books with and without series
         /// </summary>
         public static (int withSeries, int withoutSeries) GetAuthorSeriesStructure(string author)
@@ -1835,6 +1889,7 @@ namespace TinyOPDS.Data
             if (key != navigationCacheKey || DateTime.Now - lastNavigationCacheUpdate > ListsCacheTimeout)
             {
                 cachedGenreStatistics = null;
+                cachedGenresWithBooks = null;
                 cachedSequencesWithCount = null;
                 navigationCacheKey = key;
                 lastNavigationCacheUpdate = DateTime.Now;
@@ -1865,23 +1920,42 @@ namespace TinyOPDS.Data
         /// </summary>
         public static List<(string Name, int BookCount)> GetSequencesWithCount(string prefix)
         {
+            var sequences = GetCachedSequencesWithCount();
+            if (string.IsNullOrEmpty(prefix)) return new List<(string Name, int BookCount)>(sequences);
+            return sequences.Where(s => s.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+
+        /// <summary>
+        /// Zero-copy paginated slice of cached sequences filtered by substring (case-insensitive)
+        /// </summary>
+        public static List<(string Name, int BookCount)> GetSequencesPage(string filter, int offset, int limit, out int total)
+        {
+            var sequences = GetCachedSequencesWithCount();
+            if (string.IsNullOrEmpty(filter))
+            {
+                total = sequences.Count;
+                return sequences.Skip(offset).Take(limit).ToList();
+            }
+
+            var filtered = sequences.Where(s => s.Name.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+            total = filtered.Count;
+            return filtered.Skip(offset).Take(limit).ToList();
+        }
+
+        private static List<(string Name, int BookCount)> GetCachedSequencesWithCount()
+        {
             if (bookRepository == null) return new List<(string Name, int BookCount)>();
 
-            List<(string Name, int BookCount)> sequences;
             lock (navigationCacheLock)
             {
                 ValidateNavigationCache();
-                sequences = cachedSequencesWithCount;
-                if (sequences == null)
-                {
-                    var comparer = new OPDSComparer(Properties.Settings.Default.SortOrder > 0);
-                    sequences = bookRepository.GetSequencesWithCount().OrderBy(s => s.Name, comparer).ToList();
-                    if (sequences.Count > 0) cachedSequencesWithCount = sequences;
-                }
-            }
+                if (cachedSequencesWithCount != null) return cachedSequencesWithCount;
 
-            if (string.IsNullOrEmpty(prefix)) return new List<(string Name, int BookCount)>(sequences);
-            return sequences.Where(s => s.Name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)).ToList();
+                var comparer = new OPDSComparer(Properties.Settings.Default.SortOrder > 0);
+                var sequences = bookRepository.GetSequencesWithCount().OrderBy(s => s.Name, comparer).ToList();
+                if (sequences.Count > 0) cachedSequencesWithCount = sequences;
+                return sequences;
+            }
         }
 
         /// <summary>
