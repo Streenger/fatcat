@@ -280,6 +280,9 @@ namespace TinyOPDS.Server
             return false;
         }
 
+        public const int AutoBanSubnetThreshold = 3;
+        public const int AutoBanSubnet16Threshold = 3;
+
         public static bool TryAutoBan(IPAddress address, string reason)
         {
             if (address == null || IsPrivateOrLoopback(address)) return false;
@@ -297,8 +300,16 @@ namespace TinyOPDS.Server
                     string line = $"{ipText} # auto-ban ({reason}) {DateTime.UtcNow:yyyy-MM-dd HH:mm}Z" + Environment.NewLine;
                     File.AppendAllText(path, line, Encoding.UTF8);
                     Interlocked.Increment(ref autoBannedCount);
-                    Reload();
                     Log.WriteLine(LogLevel.Authentication, "Firewall AUTO-BAN {0}: {1}", ipText, reason);
+
+                    IPAddress ipv4 = address.IsIPv4MappedToIPv6 ? address.MapToIPv4() : address;
+                    if (ipv4.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                    {
+                        if (TryEscalateSubnetLocked(path, ipv4))
+                            TryEscalateSubnet16Locked(path, ipv4);
+                    }
+
+                    Reload();
                     return true;
                 }
                 catch (Exception ex)
@@ -307,6 +318,108 @@ namespace TinyOPDS.Server
                     return false;
                 }
             }
+        }
+
+        private static bool TryEscalateSubnet16Locked(string path, IPAddress ipv4)
+        {
+            if (ipv4 == null || IsPrivateOrLoopback(ipv4)) return false;
+            byte[] b = ipv4.GetAddressBytes();
+            if (b.Length != 4) return false;
+
+            string prefix16 = b[0] + "." + b[1] + ".";
+            string cidr16 = prefix16 + "0.0/16";
+            IPAddress netAddr;
+            if (IPAddress.TryParse(prefix16 + "0.0", out netAddr) && IsPrivateOrLoopback(netAddr))
+                return false;
+
+            string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+            var matchedIndices = new HashSet<int>();
+            var distinct24s = new HashSet<string>(StringComparer.Ordinal);
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string raw = lines[i].Trim();
+                if (raw.Length == 0 || raw.StartsWith("#", StringComparison.Ordinal))
+                    continue;
+
+                int hashIdx = raw.IndexOf('#');
+                string rule = (hashIdx >= 0 ? raw.Substring(0, hashIdx) : raw).Trim();
+                if (string.Equals(rule, cidr16, StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                if (rule.EndsWith("/24", StringComparison.Ordinal) && rule.StartsWith(prefix16, StringComparison.Ordinal))
+                {
+                    matchedIndices.Add(i);
+                    distinct24s.Add(rule);
+                }
+            }
+
+            if (distinct24s.Count < AutoBanSubnet16Threshold)
+                return false;
+
+            var newLines = new List<string>(lines.Length - matchedIndices.Count + 1);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (!matchedIndices.Contains(i))
+                    newLines.Add(lines[i]);
+            }
+            newLines.Add($"{cidr16} # auto-ban /16 subnet ({distinct24s.Count} /24s) {DateTime.UtcNow:yyyy-MM-dd HH:mm}Z");
+            File.WriteAllLines(path, newLines, new UTF8Encoding(false));
+            Log.WriteLine(LogLevel.Authentication, "Firewall AUTO-BAN /16 SUBNET {0} (escalated from {1} /24 subnets)", cidr16, distinct24s.Count);
+            return true;
+        }
+
+        private static bool TryEscalateSubnetLocked(string path, IPAddress ipv4)
+        {
+            if (ipv4 == null || IsPrivateOrLoopback(ipv4)) return false;
+            byte[] b = ipv4.GetAddressBytes();
+            if (b.Length != 4) return false;
+
+            string prefix = b[0] + "." + b[1] + "." + b[2] + ".";
+            string cidr = prefix + "0/24";
+            IPAddress netAddr;
+            if (IPAddress.TryParse(prefix + "0", out netAddr) && IsPrivateOrLoopback(netAddr))
+                return false;
+
+            string[] lines = File.ReadAllLines(path, Encoding.UTF8);
+            var matchedIndices = new HashSet<int>();
+            var distinctIps = new HashSet<string>(StringComparer.Ordinal);
+
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string raw = lines[i].Trim();
+                if (raw.Length == 0 || raw.StartsWith("#", StringComparison.Ordinal))
+                    continue;
+
+                int hashIdx = raw.IndexOf('#');
+                string rule = (hashIdx >= 0 ? raw.Substring(0, hashIdx) : raw).Trim();
+                if (string.Equals(rule, cidr, StringComparison.OrdinalIgnoreCase))
+                    return false;
+
+                if (rule.IndexOf('/') < 0 && rule.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    IPAddress parsed;
+                    if (IPAddress.TryParse(rule, out parsed) && parsed.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                    {
+                        matchedIndices.Add(i);
+                        distinctIps.Add(parsed.ToString());
+                    }
+                }
+            }
+
+            if (distinctIps.Count < AutoBanSubnetThreshold)
+                return false;
+
+            var newLines = new List<string>(lines.Length - matchedIndices.Count + 1);
+            for (int i = 0; i < lines.Length; i++)
+            {
+                if (!matchedIndices.Contains(i))
+                    newLines.Add(lines[i]);
+            }
+            newLines.Add($"{cidr} # auto-ban subnet ({distinctIps.Count} hosts) {DateTime.UtcNow:yyyy-MM-dd HH:mm}Z");
+            File.WriteAllLines(path, newLines, new UTF8Encoding(false));
+            Log.WriteLine(LogLevel.Authentication, "Firewall AUTO-BAN SUBNET {0} (escalated from {1} IPs)", cidr, distinctIps.Count);
+            return true;
         }
 
         public static bool IsBlocked(IPAddress address)
