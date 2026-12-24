@@ -126,6 +126,37 @@ namespace TinyOPDS.Server
         private void RouteRequest(HttpProcessor processor, string request, string ext, bool isOPDSRequest, bool acceptFB2, int threshold)
         {
             string rawUrl = processor.HttpUrl ?? request;
+            string pathOnly = rawUrl;
+            int queryPos = pathOnly.IndexOf('?');
+            if (queryPos >= 0) pathOnly = pathOnly.Substring(0, queryPos);
+
+            // Embedded robots.txt and dynamic XML sitemap (no physical files on disk)
+            if (pathOnly.Equals("/robots.txt", StringComparison.OrdinalIgnoreCase))
+            {
+                resourceHandlers.HandleRobotsTxt(processor);
+                return;
+            }
+            if (pathOnly.Equals("/sitemap.xml", StringComparison.OrdinalIgnoreCase))
+            {
+                resourceHandlers.HandleSitemapIndex(processor);
+                return;
+            }
+            if (pathOnly.Equals("/sitemap-core.xml", StringComparison.OrdinalIgnoreCase))
+            {
+                resourceHandlers.HandleSitemapCore(processor);
+                return;
+            }
+            if (pathOnly.StartsWith("/sitemap-books-", StringComparison.OrdinalIgnoreCase) &&
+                pathOnly.EndsWith(".xml", StringComparison.OrdinalIgnoreCase))
+            {
+                string numPart = pathOnly.Substring("/sitemap-books-".Length, pathOnly.Length - "/sitemap-books-".Length - ".xml".Length);
+                int page;
+                if (int.TryParse(numPart, out page))
+                {
+                    resourceHandlers.HandleSitemapBooks(processor, page);
+                    return;
+                }
+            }
 
             // REST API for FatCatOPDS WebGUI
             if (rawUrl.StartsWith("/api/", StringComparison.OrdinalIgnoreCase))

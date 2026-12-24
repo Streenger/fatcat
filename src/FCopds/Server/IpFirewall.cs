@@ -176,15 +176,17 @@ namespace TinyOPDS.Server
             "/.htaccess", "/.htpasswd", "/phpmyadmin", "/pma/", "/cgi-bin",
             "/vendor/", "/actuator", "/solr/", "/wlwmanifest", "/eval-stdin",
             "/boaform", "/hnap1", "/setup.cgi", "/api/mcp", "etc/passwd", "cmd=",
-            "../", "..\\", "%2e%2e", "/tinyfilemanager", "/wp_filemanager"
+            "../", "..\\", "%2e%2e", "/tinyfilemanager", "/wp_filemanager",
+            "/@vite/", "/@id/__vite", "/.vite/", "/config.json", "/openapi.json",
+            "/_ping", "/v1/status/leader", "/enhancecp"
         };
 
         private static readonly string[] BlockedBotTokens =
         {
             "petalbot", "bytespider", "semrushbot", "ahrefsbot", "mj12bot",
             "dotbot", "blexbot", "dataforseobot", "megaindex", "seznambot",
-            "meta-externalagent", "meta-externalfetcher", "facebookbot",
-            "gptbot", "claudebot", "anthropic-ai", "ccbot", "amazonbot",
+            "facebookbot",
+            "gptbot", "claudebot", "anthropic-ai", "ccbot",
             "scrapy", "nikto", "sqlmap", "nmap", "masscan", "zgrab",
             "nuclei", "wpscan", "gobuster", "dirbuster"
         };
@@ -218,7 +220,8 @@ namespace TinyOPDS.Server
             if (string.IsNullOrEmpty(rawUrl)) return false;
             string path = rawUrl.Split('?')[0].Trim().ToLowerInvariant();
             if (path.StartsWith("/.well-known/acme-challenge/", StringComparison.Ordinal)) return true;
-            if (path == "/robots.txt" || path == "/sitemap.xml") return true;
+            if (path == "/robots.txt" || path == "/sitemap.xml" || path == "/sitemap-core.xml") return true;
+            if (path.StartsWith("/sitemap-books-", StringComparison.Ordinal) && path.EndsWith(".xml", StringComparison.Ordinal)) return true;
             return false;
         }
 
@@ -251,7 +254,9 @@ namespace TinyOPDS.Server
                 }
             }
             if (pathOnly == "/mcp" || pathOnly.StartsWith("/mcp/", StringComparison.Ordinal) ||
-                pathOnly == "/sse" || pathOnly.StartsWith("/sse/", StringComparison.Ordinal))
+                pathOnly == "/sse" || pathOnly.StartsWith("/sse/", StringComparison.Ordinal) ||
+                pathOnly == "/admin" || pathOnly.StartsWith("/admin/", StringComparison.Ordinal) ||
+                pathOnly == "/dashboard" || pathOnly.StartsWith("/dashboard/", StringComparison.Ordinal))
             {
                 reason = "exploit:" + pathOnly;
                 return true;

@@ -1868,6 +1868,15 @@ namespace TinyOPDS.Data
         }
 
         /// <summary>
+        /// Lightweight paginated list of active book IDs and AddedDate ticks for XML sitemap generation
+        /// </summary>
+        public static List<(string Id, long AddedTicks)> GetSitemapBookEntries(int offset, int limit)
+        {
+            if (bookRepository == null) return new List<(string Id, long AddedTicks)>();
+            return bookRepository.GetSitemapBookEntries(offset, limit);
+        }
+
+        /// <summary>
         /// Count author's books with and without series
         /// </summary>
         public static (int withSeries, int withoutSeries) GetAuthorSeriesStructure(string author)

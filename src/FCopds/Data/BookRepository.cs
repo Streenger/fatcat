@@ -2003,6 +2003,40 @@ namespace TinyOPDS.Data
             }
         }
 
+        /// <summary>
+        /// Lightweight paginated list of active book IDs and AddedDate ticks for XML sitemap generation
+        /// </summary>
+        public List<(string Id, long AddedTicks)> GetSitemapBookEntries(int offset, int limit)
+        {
+            if (offset < 0) offset = 0;
+            if (limit < 1) limit = 1;
+            if (limit > 50000) limit = 50000;
+
+            string languageFilter = GetLanguageFilter();
+            bool hasLang = !string.IsNullOrEmpty(languageFilter);
+            string query = hasLang
+                ? "SELECT ID, AddedDate FROM Books WHERE ReplacedByID IS NULL AND Language = @Language ORDER BY AddedDate DESC LIMIT @Limit OFFSET @Offset"
+                : "SELECT ID, AddedDate FROM Books WHERE ReplacedByID IS NULL ORDER BY AddedDate DESC LIMIT @Limit OFFSET @Offset";
+
+            var parameters = hasLang
+                ? new[]
+                {
+                    DatabaseManager.CreateParameter("@Language", languageFilter),
+                    DatabaseManager.CreateParameter("@Limit", limit),
+                    DatabaseManager.CreateParameter("@Offset", offset)
+                }
+                : new[]
+                {
+                    DatabaseManager.CreateParameter("@Limit", limit),
+                    DatabaseManager.CreateParameter("@Offset", offset)
+                };
+
+            return db.ExecuteQuery<(string, long)>(
+                query,
+                reader => (reader.GetString(0), reader.IsDBNull(1) ? 0L : Convert.ToInt64(reader.GetValue(1))),
+                parameters);
+        }
+
         public int GetFB2BooksCount()
         {
             string languageFilter = GetLanguageFilter();
