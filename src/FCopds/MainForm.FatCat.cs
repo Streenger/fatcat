@@ -810,7 +810,7 @@ namespace TinyOPDS
             };
             var chkHtmlWeb = new CheckBox
             {
-                Text = "Проверять новые IP через htmlweb.ru",
+                Text = "Проверять новые IP через AbuseIPDB (score ≥ 50)",
                 Location = new Point(12, 54),
                 AutoSize = true,
                 Checked = Settings.Default.FirewallHtmlWebEnabled

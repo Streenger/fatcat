@@ -10,11 +10,13 @@ using TinyOPDS.Properties;
 namespace TinyOPDS.Server
 {
     /// <summary>
-    /// Неблокирующая фоновая проверка репутации новых внешних IP через htmlweb.ru.
-    /// Результаты кэшируются на 24 часа, чтобы не превышать лимиты API и не тормозить HTTP-ответы.
+    /// Неблокирующая фоновая проверка репутации новых внешних IP через AbuseIPDB API v2 (/api/v2/check).
+    /// Результаты кэшируются на 24 часа, чтобы не превышать лимиты API (1000/день на бесплатном тарифе) и не тормозить HTTP-ответы.
     /// </summary>
     public static class IpReputationChecker
     {
+        public const int MaliciousScoreThreshold = 50;
+        private const int MaxAgeInDays = 90;
         private const int MaxQueueSize = 256;
         private const int MinIntervalMs = 2000;
         private static readonly TimeSpan CacheTtl = TimeSpan.FromHours(24);
@@ -88,16 +90,30 @@ namespace TinyOPDS.Server
                             await Task.Delay(waitMs).ConfigureAwait(false);
 
                         lastRequestUtc = DateTime.UtcNow;
-                        string url = "https://htmlweb.ru/json/mail/ip_spam_check?ip=" +
+                        string url = "https://api.abuseipdb.com/api/v2/check?ipAddress=" +
                                      Uri.EscapeDataString(ipText) +
-                                     "&api_key=" + Uri.EscapeDataString(apiKey.Trim());
+                                     "&maxAgeInDays=" + MaxAgeInDays;
 
-                        string body = await Client.GetStringAsync(url).ConfigureAwait(false);
-                        CheckedCache[ipText] = DateTime.UtcNow;
-
-                        if (IsListedAsMalicious(body, out string detail))
+                        using (var req = new HttpRequestMessage(HttpMethod.Get, url))
                         {
-                            IpFirewall.TryAutoBan(ip, "htmlweb.ru: " + detail);
+                            req.Headers.TryAddWithoutValidation("Key", apiKey.Trim());
+                            req.Headers.TryAddWithoutValidation("Accept", "application/json");
+
+                            using (var resp = await Client.SendAsync(req).ConfigureAwait(false))
+                            {
+                                string body = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                                if (!resp.IsSuccessStatusCode)
+                                {
+                                    throw new InvalidOperationException("AbuseIPDB HTTP " + (int)resp.StatusCode + ": " + TruncateForLog(body, 180));
+                                }
+
+                                CheckedCache[ipText] = DateTime.UtcNow;
+
+                                if (IsListedAsMalicious(body, out string detail))
+                                {
+                                    IpFirewall.TryAutoBan(ip, "abuseipdb:" + detail);
+                                }
+                            }
                         }
                     }
                     catch (Exception ex)
@@ -128,45 +144,39 @@ namespace TinyOPDS.Server
             if (string.IsNullOrWhiteSpace(json)) return false;
 
             JObject obj = JObject.Parse(json);
-            if (obj["error"] != null && obj["error"].Type != JTokenType.Null)
+            if (obj["errors"] is JArray errs && errs.Count > 0)
             {
-                int errCode = 0;
-                if (int.TryParse(obj["error"].ToString(), out errCode) && errCode != 0)
-                    throw new InvalidOperationException("htmlweb.ru API error " + errCode);
+                string msg = errs[0]["detail"] != null ? errs[0]["detail"].ToString() : errs[0].ToString();
+                throw new InvalidOperationException("AbuseIPDB API error: " + msg);
             }
 
-            if (IsPositiveCount(obj["count"]) || IsPositiveCount(obj["found"]) || IsPositiveCount(obj["spam"]))
+            JObject data = obj["data"] as JObject;
+            if (data == null) return false;
+
+            if (data["isWhitelisted"] != null && data["isWhitelisted"].Type == JTokenType.Boolean && data["isWhitelisted"].Value<bool>())
+                return false;
+
+            int score = 0;
+            if (data["abuseConfidenceScore"] != null && int.TryParse(data["abuseConfidenceScore"].ToString(), out int s))
+                score = s;
+
+            int reports = 0;
+            if (data["totalReports"] != null && int.TryParse(data["totalReports"].ToString(), out int r))
+                reports = r;
+
+            if (score >= MaliciousScoreThreshold)
             {
-                detail = "spam/dnsbl hit";
-                return true;
-            }
-            if (obj["in_blacklist"] != null && obj["in_blacklist"].Type == JTokenType.Boolean && obj["in_blacklist"].Value<bool>())
-            {
-                detail = "blacklist";
-                return true;
-            }
-            if (obj["hacker"] != null && obj["hacker"].Type == JTokenType.Boolean && obj["hacker"].Value<bool>())
-            {
-                detail = "hacker flag";
-                return true;
-            }
-            string status = obj["status"] != null ? obj["status"].ToString() : "";
-            if (string.Equals(status, "bad", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(status, "spam", StringComparison.OrdinalIgnoreCase) ||
-                string.Equals(status, "blocked", StringComparison.OrdinalIgnoreCase))
-            {
-                detail = "status=" + status;
+                detail = "score=" + score + ",reports=" + reports;
                 return true;
             }
             return false;
         }
 
-        private static bool IsPositiveCount(JToken token)
+        private static string TruncateForLog(string s, int maxLen)
         {
-            if (token == null || token.Type == JTokenType.Null) return false;
-            if (token.Type == JTokenType.Boolean) return token.Value<bool>();
-            if (int.TryParse(token.ToString(), out int val)) return val > 0;
-            return false;
+            if (string.IsNullOrEmpty(s)) return string.Empty;
+            s = s.Replace("\r", " ").Replace("\n", " ").Trim();
+            return s.Length <= maxLen ? s : s.Substring(0, maxLen) + "...";
         }
     }
 }

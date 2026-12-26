@@ -204,6 +204,10 @@ namespace TinyOPDS.Server
             return true;
         }
 
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTime> ResetEmailCooldowns =
+            new System.Collections.Concurrent.ConcurrentDictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+        private static readonly TimeSpan ResetEmailCooldown = TimeSpan.FromSeconds(60);
+
         public static bool RequestPasswordReset(string email, string ip, string baseUrl, out string error)
         {
             error = null;
@@ -216,6 +220,17 @@ namespace TinyOPDS.Server
             if (!AuthRateLimiter.TryAllowEmailSend(ip))
                 return true; // Do not leak rate-limit details
 
+            string normEmail = (email ?? string.Empty).Trim().ToLowerInvariant();
+            if (normEmail.Length > 0)
+            {
+                DateTime now = DateTime.UtcNow;
+                if (ResetEmailCooldowns.TryGetValue(normEmail, out DateTime prev) && (now - prev) < ResetEmailCooldown)
+                    return true; // Suppress rapid duplicate clicks
+                if (ResetEmailCooldowns.Count > 2048)
+                    ResetEmailCooldowns.Clear();
+                ResetEmailCooldowns[normEmail] = now;
+            }
+
             UserRecord user = Repository.GetUserByEmail(email);
             if (user == null)
                 return true; // Do not leak account existence
@@ -223,13 +238,20 @@ namespace TinyOPDS.Server
             string token = GenerateRandomToken();
             Repository.CreateToken(Sha256Hex(token), user.Id, "reset", ResetTokenTtl);
             string link = string.Format("{0}/?reset={1}", (baseUrl ?? "").TrimEnd('/'), Uri.EscapeDataString(token));
-            string smtpErr;
-            SmtpMailer.SendEmail(
-                smtp,
-                user.Email,
-                "FatCatOPDS — Password reset",
-                string.Format("Hello, {0}!\n\nTo reset your password open:\n{1}\n\nWarning: resetting your password will clear previously encrypted reading progress and bookmarks.\nThis link expires in 1 hour.", user.DisplayName, link),
-                out smtpErr);
+            string targetEmail = user.Email;
+            string displayName = user.DisplayName;
+
+            // Send asynchronously so slow/failing SMTP never blocks the HTTP response or causes browser timeouts
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                string smtpErr;
+                SmtpMailer.SendEmail(
+                    smtp,
+                    targetEmail,
+                    "FatCatOPDS — Password reset",
+                    string.Format("Hello, {0}!\n\nTo reset your password open:\n{1}\n\nWarning: resetting your password will clear previously encrypted reading progress and bookmarks.\nThis link expires in 1 hour.", displayName, link),
+                    out smtpErr);
+            });
             return true;
         }
 
